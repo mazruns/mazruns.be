@@ -364,7 +364,7 @@ function renderChrome(){
   $("hdr").innerHTML = `
     <div class="wrap">
       <div class="bar">
-        <a class="brand" href="index.html"><b>Maziar Toghraie</b><small>Eigen Koers · Leuven → Iran</small></a>
+        <a class="brand" href="index.html"><img src="${IMG}logo.png" alt="" width="84" height="84"><span><b>Maziar Toghraie</b><small>Eigen Koers · Leuven → Iran</small></span></a>
         <div class="right">
           <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" data-t="nav.menu"></button>
           <nav class="menu" id="menu" hidden><ul>${links}<li><a class="cta" href="steun.html" data-t="nav.support"></a></li></ul></nav>
