@@ -122,7 +122,7 @@ nl:{
  "fund.range":"Kies je bedrag",
  "fund.your":"Jouw bijdrage",
  "fund.km.done":"{n} van de {t} kilometer gesteund",
- "fund.raised":"ingezameld","fund.pend":"{a} toegezegd, nog niet ontvangen",
+ "fund.raised":"ingezameld","fund.pend":"{a} toegezegd",
  "fund.meter.h":"Elke kilometer telt.",
  "fund.meter":"Samen naar € 60.000",
  "fund.split.b.t":"€ 50.000 in totaal",
@@ -239,7 +239,7 @@ en:{
  "fund.range":"Choose your amount",
  "fund.your":"Your contribution",
  "fund.km.done":"{n} of {t} kilometres supported",
- "fund.raised":"raised","fund.pend":"{a} pledged, not yet received",
+ "fund.raised":"raised","fund.pend":"{a} pledged",
  "fund.meter.h":"Every kilometre counts.",
  "fund.meter":"Together towards €60,000",
  "fund.split.b.t":"€50,000 in total",
@@ -532,9 +532,10 @@ function renderFund(){
   const pendPct = Math.min(100-pct, pending/FUND.goal*100);
   requestAnimationFrame(()=>{ bar.style.width = pct+"%"; const pe=$("meterPend"); pe.style.left = pct+"%"; pe.style.width = pendPct+"%"; });
   const pn = $("pendNote"); pn.hidden = !(pending>0); pn.textContent = t("fund.pend").replace("{a}", eur(pending));
-  $("raised").textContent = eur(raised);
+  const total = raised + pending; /* bij het totaal: bevestigd + toegezegd, zodat een schenker zijn gift meteen ziet */
+  $("raised").textContent = eur(total);
   $("goal").textContent = t("fund.goal");
-  $("kmDone").textContent = t("fund.km.done").replace("{n}", nf(Math.floor(raised/FUND.perKm))).replace("{t}", nf(Math.round(FUND.goal/FUND.perKm)));
+  $("kmDone").textContent = t("fund.km.done").replace("{n}", nf(Math.floor(total/FUND.perKm))).replace("{t}", nf(Math.round(FUND.goal/FUND.perKm)));
   const r = $("giveRange"); if(!r) return;
   const kmOf = v => Math.max(1, Math.round(1 + (FUND.maxKm-1)*Math.pow(v/100,2)));
   $("rangeMin").textContent = eur(FUND.perKm); $("rangeMax").textContent = eur(FUND.maxKm*FUND.perKm);
