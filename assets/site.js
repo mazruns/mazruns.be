@@ -579,8 +579,9 @@ function wireGive(){
   f.addEventListener("submit", async e => {
     e.preventDefault();
     const name = $("g-name").value.trim(), email = $("g-email").value.trim(), news = $("g-news").checked && !!email;
-    /* Nieuwsbrief enkel als de schenker het vakje zelf aanvinkt (een vooraf aangevinkt vakje is geen geldige toestemming) */
-    if(news){ try{ await fetch("/api/nieuwsbrief", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({email})}); }catch(_){} }
+    /* Het vakje staat standaard aan (keuze van Jolien). Flodesk stuurt eerst een bevestigingsmail (double opt-in):
+       pas wie daarin bevestigt, krijgt de nieuwsbrief. */
+    if(news){ try{ await fetch("/api/nieuwsbrief", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({email, name})}); }catch(_){} }
     const btn = f.querySelector("button"); btn.disabled = true;
     /* Naam en e-mail zijn niet verplicht (anoniem geven kan). Is er iets ingevuld, dan gaan naam, e-mail en bedrag naar team@mazruns.be,
        om de schenker te bedanken. Lukt dat niet, dan krijgt de schenker toch de QR-code. */

@@ -10,8 +10,8 @@ const json = (status, data) =>
 export async function onRequestPost({ request, env }) {
   if (!env.FLODESK_API_KEY || !env.FLODESK_SEGMENT_ID) return json(503, { ok: false, reason: "niet gekoppeld" });
 
-  let email = "";
-  try { email = String((await request.json()).email || "").trim().toLowerCase(); } catch (_) {}
+  let email = "", name = "";
+  try { const b = await request.json(); email = String(b.email || "").trim().toLowerCase(); name = String(b.name || "").trim().slice(0, 60); } catch (_) {}
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) return json(400, { ok: false, reason: "ongeldig adres" });
 
   const r = await fetch("https://api.flodesk.com/v1/subscribers", {
@@ -23,6 +23,8 @@ export async function onRequestPost({ request, env }) {
     },
     body: JSON.stringify({
       email,
+      first_name: name ? name.split(/\s+/)[0] : undefined,
+      last_name: name.includes(" ") ? name.split(/\s+/).slice(1).join(" ") : undefined,
       segment_ids: [env.FLODESK_SEGMENT_ID],
       double_optin: true,
       optin_ip: request.headers.get("CF-Connecting-IP") || undefined,
