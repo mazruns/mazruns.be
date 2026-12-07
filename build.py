@@ -432,7 +432,9 @@ def head(title, is_index, file):
 <meta property="og:description" content="{DESCRIPTION}">
 <meta property="og:image" content="{SITE_URL}/assets/img/hero-dunes.jpg">
 <meta property="og:url" content="{url}">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 {common}
 </head>"""
 
