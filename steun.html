@@ -12,7 +12,7 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <title>Steun · Eigen Koers · Mazruns</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Vazirmatn:wght@400;700&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=96a7c630">
+<link rel="stylesheet" href="assets/site.css?v=24ad76e9">
 </head>
 <body data-page="steun">
 <header class="nav" id="hdr"></header>
@@ -30,9 +30,10 @@
   <div class="give-meter">
     <p class="label" data-t="fund.meter">Samen naar € 60.000</p>
     <h2 data-t="fund.meter.h">Elke kilometer telt.</h2>
-    <div class="meter big" aria-hidden="true"><i id="meterBar"></i><b id="meterAdd"></b><span class="tag" id="meterTag"></span></div>
+    <div class="meter big" aria-hidden="true"><i id="meterBar"></i><s id="meterPend"></s><b id="meterAdd"></b><span class="tag" id="meterTag"></span></div>
     <div class="amounts big"><span><strong id="raised">€ 0</strong> <span data-t="fund.raised">ingezameld</span></span><span id="goal" data-t="fund.goal">doel € 60.000</span></div>
     <p class="note" id="kmDone"></p>
+    <p class="note pend-note" id="pendNote" hidden></p>
   </div>
   <div class="give-card">
     <p class="label" data-t="fund.your">Jouw bijdrage</p>
@@ -118,6 +119,6 @@
 </main>
 <footer id="ftr"></footer>
 <script src="assets/content.js?v=3db24255"></script>
-<script src="assets/site.js?v=1bd8629b"></script>
+<script src="assets/site.js?v=2242b141"></script>
 </body>
 </html>

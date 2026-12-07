@@ -15,8 +15,29 @@ const setting = (env, name) => {
   return key && typeof env[key] === "string" ? env[key].trim() : "";
 };
 
+// Het segment-id is 24 tekens (cijfers en a-f). Wie de hele link uit de adresbalk plakte, krijgt het id eruit gehaald.
+const segmentId = env => { const v = setting(env, "FLODESK_SEGMENT_ID"); const m = v.match(/[a-f0-9]{24}/i); return m ? m[0] : v; };
+const auth = key => ({ "Authorization": "Basic " + btoa(key + ":"), "Content-Type": "application/json", "User-Agent": "mazruns.be" });
+
+// Controle: open /api/nieuwsbrief?controle in de browser. Toont enkel of sleutel en segment kloppen, nooit de sleutel zelf.
+export async function onRequestGet({ request, env }) {
+  if (!new URL(request.url).searchParams.has("controle")) return json(405, { ok: false });
+  const API_KEY = setting(env, "FLODESK_API_KEY"), SEGMENT_ID = segmentId(env);
+  const out = { sleutel_ingevuld: !!API_KEY, segment_ingevuld: !!SEGMENT_ID, segment_id_vorm_ok: /^[a-f0-9]{24}$/i.test(SEGMENT_ID) };
+  if (!API_KEY) return json(200, out);
+  const r = await fetch("https://api.flodesk.com/v1/segments?per_page=100", { headers: auth(API_KEY) });
+  out.sleutel_aanvaard_door_flodesk = r.ok; out.flodesk_status = r.status;
+  if (r.ok) {
+    const list = ((await r.json()).data || []);
+    const hit = list.find(x => x.id === SEGMENT_ID);
+    out.segment_gevonden = !!hit; if (hit) out.segment_naam = hit.name;
+    if (!hit) out.segmenten_met_koers = list.filter(x => /koers|maz/i.test(x.name || "")).map(x => ({ naam: x.name, id: x.id }));
+  }
+  return json(200, out);
+}
+
 export async function onRequestPost({ request, env }) {
-  const API_KEY = setting(env, "FLODESK_API_KEY"), SEGMENT_ID = setting(env, "FLODESK_SEGMENT_ID");
+  const API_KEY = setting(env, "FLODESK_API_KEY"), SEGMENT_ID = segmentId(env);
   if (!API_KEY || !SEGMENT_ID) return json(503, { ok: false, reason: "niet gekoppeld" });
 
   let email = "", name = "";
@@ -25,20 +46,19 @@ export async function onRequestPost({ request, env }) {
 
   const r = await fetch("https://api.flodesk.com/v1/subscribers", {
     method: "POST",
-    headers: {
-      "Authorization": "Basic " + btoa(API_KEY + ":"),
-      "Content-Type": "application/json",
-      "User-Agent": "mazruns.be",
-    },
+    headers: auth(API_KEY),
     body: JSON.stringify({
       email,
       first_name: name ? name.split(/\s+/)[0] : undefined,
       last_name: name.includes(" ") ? name.split(/\s+/).slice(1).join(" ") : undefined,
       segment_ids: [SEGMENT_ID],
       double_optin: true,
-      optin_ip: request.headers.get("CF-Connecting-IP") || undefined,
     }),
   });
-  if (!r.ok) return json(502, { ok: false, reason: "flodesk " + r.status });
-  return json(200, { ok: true });
+  // Bij een fout gaat de reden van Flodesk mee in het antwoord (zichtbaar in de netwerktab van de browser), om te kunnen zoeken.
+  if (!r.ok) return json(502, { ok: false, reason: "flodesk " + r.status, detail: (await r.text()).slice(0, 300) });
+  // Flodesk geeft de status terug: "active" = stond al bevestigd op de lijst (bv. via Holistic House),
+  // dan komt er geen bevestigingsmail en is de inschrijving meteen in orde.
+  let status = ""; try { status = String((await r.json()).status || ""); } catch (_) {}
+  return json(200, { ok: true, status });
 }

@@ -76,7 +76,7 @@ nl:{
 "home.intro":"Als wij onze koffer pakken, gaan we op reis. Maziar pakte zijn koffer en er was geen weg terug. Drieëntwintig jaar later keert hij terug naar Iran. Al lopend, en deze keer op zijn eigen voorwaarden.",
  "home.read":"Lees het verhaal","home.run":"Over de tocht","home.support":"Steun een kilometer","home.stories":"Verhalen onderweg","home.stories.p":"Onderweg zoekt Maziar mensen op die hun thuis verloren. Niet de cijfers, de mensen.",
  "home.when":"Wanneer","home.all":"Alle data","home.allposts":"Alle berichten","home.partner":"Loop mee als partner",
- "news.title":"Loop mee in je mailbox","news.p":"Af en toe een mail van onderweg. Meer niet.","news.btn":"Inschrijven","news.ok":"Bijna klaar. Bevestig je inschrijving via de mail die je net kreeg.","news.wait":"Dank. Je staat op de lijst zodra de nieuwsbrief gekoppeld is.","news.err":"Dat lukte niet. Probeer het later opnieuw.","news.ph":"je@mail.be",
+ "news.title":"Loop mee in je mailbox","news.p":"Af en toe een mail van onderweg. Meer niet.","news.btn":"Inschrijven","news.ok.active":"Je bent ingeschreven. De volgende nieuwsbrief van Eigen Koers komt in je mailbox.","news.ok":"Bijna klaar. Bevestig je inschrijving via de mail die je net kreeg.","news.wait":"Dank. Je staat op de lijst zodra de nieuwsbrief gekoppeld is.","news.err":"Dat lukte niet. Probeer het later opnieuw.","news.ph":"je@mail.be",
  "story.read.run":"Over de tocht","run.read.support":"Steun de tocht","cal.read.contact":"Heb je een bed onderweg?","fund.choose":"Kies","fund.soon":"binnenkort","shop.soon.long":"Binnenkort beschikbaar","partners.contact":"Neem contact op",
  "story.title.a":"Ooit moest hij vluchten.","story.title.b":"Nu loopt hij terug.","run.route.h":"Meer dan 5.000 kilometer, elf landen",
 "hero.sub":"Elke dag een marathon, van België naar Iran",
@@ -122,7 +122,7 @@ nl:{
  "fund.range":"Kies je bedrag",
  "fund.your":"Jouw bijdrage",
  "fund.km.done":"{n} van de {t} kilometer gesteund",
- "fund.raised":"ingezameld",
+ "fund.raised":"ingezameld","fund.pend":"{a} toegezegd, nog niet ontvangen",
  "fund.meter.h":"Elke kilometer telt.",
  "fund.meter":"Samen naar € 60.000",
  "fund.split.b.t":"€ 50.000 in totaal",
@@ -193,7 +193,7 @@ en:{
 "home.intro":"When we pack a suitcase, we go on a trip. Maziar packed his suitcase and there was no way back. Twenty-three years later he returns to Iran. Running, and this time on his own terms.",
  "home.read":"Read the story","home.run":"About the journey","home.support":"Support a kilometre","home.stories":"Stories on the road","home.stories.p":"Along the way Maziar seeks out people who lost their home. Not the numbers, the people.",
  "home.when":"When","home.all":"All dates","home.allposts":"All posts","home.partner":"Join as a partner",
- "news.title":"Follow along by email","news.p":"An email from the road now and then. Nothing more.","news.btn":"Subscribe","news.ok":"Almost done. Please confirm your subscription through the email we just sent you.","news.wait":"Thanks. You are on the list once the newsletter is connected.","news.err":"That did not work. Please try again later.","news.ph":"you@mail.com",
+ "news.title":"Follow along by email","news.p":"An email from the road now and then. Nothing more.","news.btn":"Subscribe","news.ok.active":"You are subscribed. The next Eigen Koers newsletter will arrive in your inbox.","news.ok":"Almost done. Please confirm your subscription through the email we just sent you.","news.wait":"Thanks. You are on the list once the newsletter is connected.","news.err":"That did not work. Please try again later.","news.ph":"you@mail.com",
  "story.read.run":"About the journey","run.read.support":"Support the run","cal.read.contact":"Do you have a bed on the route?","fund.choose":"Choose this amount","fund.soon":"soon","shop.soon.long":"Available soon","partners.contact":"Get in touch",
  "story.title.a":"Once he had to flee.","story.title.b":"Now he runs back.","run.route.h":"More than 5,000 kilometres, eleven countries",
 "hero.sub":"A marathon every day, from Belgium to Iran",
@@ -239,7 +239,7 @@ en:{
  "fund.range":"Choose your amount",
  "fund.your":"Your contribution",
  "fund.km.done":"{n} of {t} kilometres supported",
- "fund.raised":"raised",
+ "fund.raised":"raised","fund.pend":"{a} pledged, not yet received",
  "fund.meter.h":"Every kilometre counts.",
  "fund.meter":"Together towards €60,000",
  "fund.split.b.t":"€50,000 in total",
@@ -326,9 +326,12 @@ const PARTNERS = (C.partners.partners||[]).map(p=>({real:true,name:p.naam,role:p
 /* Steun. raised, iban en holder komen uit content/steun.json (via /admin). Zolang holder leeg is, toont de steunpagina geen QR-code.
    De QR-code is een Europese betaal-QR (EPC): bankapps vullen er rekening, naam, bedrag en mededeling mee in. */
 /* Formulieren. contactKey: de Web3Forms-sleutel voor team@mazruns.be (mag publiek). Leeg = formulier toont enkel een bevestiging. De nieuwsbrief loopt via functions/api/nieuwsbrief.js. */
-const FORMS = {contactKey:"4c6d2e00-7b05-4a22-baf3-506e36a8358f"};
+/* giftenLijst: adres van de Google Apps Script-webapp die elke opgevraagde QR-code als rij in de Google Sheet "Giften Eigen Koers" van Jolien zet.
+   Leeg = de gegevens gaan zoals vroeger als mail naar team@mazruns.be. lijstSleutel moet overeenkomen met SLEUTEL in het script. */
+const FORMS = {contactKey:"4c6d2e00-7b05-4a22-baf3-506e36a8358f", giftenLijst:"https://script.google.com/macros/s/AKfycbwDYJjYbuHfPe2aFAoudG7P1jyJFoylaohQbZrCqVr5Ktadn0MhuFXFQvzHgITXXdvz/exec", lijstSleutel:"eigenkoers-2027"};
 const ST = C.steun||{}, ACC = ST.rekening||{};
-const FUND = {raised:+ST.opgehaald||0, goal:60000, perKm:12, toCause:10, toRun:2, maxKm:500,
+/* raised = extra bedrag uit /admin + wat in de giftenlijst als Ontvangen aangevinkt is; pending = gemeld in de lijst, nog niet aangevinkt (gearceerd in de meter) */
+const FUND = {extra:+ST.opgehaald||0, raised:+ST.opgehaald||0, pending:0, goal:60000, perKm:12, toCause:10, toRun:2, maxKm:500,
   iban:String(ACC.iban||"").replace(/\s+/g,"").toUpperCase(), holder:String(ACC.naam||"").trim()};
 const IMG = "assets/img/";
 const LIFE = [
@@ -522,10 +525,13 @@ function renderPartners(){
 function renderFund(){
   const bar = $("meterBar"); if(!bar) return;
   /* ?demo in het adres toont een voorbeeldbedrag, enkel om het ontwerp te bekijken */
-  const raised = /[?&]demo\b/.test(location.search) ? 18400 : FUND.raised;
+  const demo = /[?&]demo\b/.test(location.search);
+  const raised = demo ? 18400 : FUND.raised, pending = demo ? 2400 : (FUND.pending||0);
   const nf = n => new Intl.NumberFormat(lang==="nl"?"nl-BE":"en-IE").format(n);
   const pct = Math.min(100, raised/FUND.goal*100);
-  requestAnimationFrame(()=>{ bar.style.width = pct+"%"; });
+  const pendPct = Math.min(100-pct, pending/FUND.goal*100);
+  requestAnimationFrame(()=>{ bar.style.width = pct+"%"; const pe=$("meterPend"); pe.style.left = pct+"%"; pe.style.width = pendPct+"%"; });
+  const pn = $("pendNote"); pn.hidden = !(pending>0); pn.textContent = t("fund.pend").replace("{a}", eur(pending));
   $("raised").textContent = eur(raised);
   $("goal").textContent = t("fund.goal");
   $("kmDone").textContent = t("fund.km.done").replace("{n}", nf(Math.floor(raised/FUND.perKm))).replace("{t}", nf(Math.round(FUND.goal/FUND.perKm)));
@@ -539,9 +545,9 @@ function renderFund(){
     $("giveSplit").textContent = t("fund.give.split").replace("{a}", eur(km*FUND.toCause)).replace("{b}", eur(km*FUND.toRun));
     r.style.setProperty("--fill", v+"%");
     r.setAttribute("aria-valuetext", eur(amt));
-    const add = Math.min(100-pct, amt/FUND.goal*100);
-    const ad = $("meterAdd"); ad.style.left = pct+"%"; ad.style.width = `max(8px, ${add}%)`;
-    const tag = $("meterTag"); tag.textContent = "+ "+eur(amt); tag.style.left = Math.min(94, Math.max(6, pct+add))+"%";
+    const base = pct+pendPct, add = Math.min(100-base, amt/FUND.goal*100);
+    const ad = $("meterAdd"); ad.style.left = base+"%"; ad.style.width = `max(8px, ${add}%)`;
+    const tag = $("meterTag"); tag.textContent = "+ "+eur(amt); tag.style.left = Math.min(94, Math.max(6, base+add))+"%";
     const btn = $("giveBtn"); btn.textContent = t("fund.give.btn").replace("{a}", eur(amt));
     FUND.amt = amt; FUND.km = km;
     $("givePay").hidden = true;
@@ -585,7 +591,11 @@ function wireGive(){
     const btn = f.querySelector("button"); btn.disabled = true;
     /* Naam en e-mail zijn niet verplicht (anoniem geven kan). Is er iets ingevuld, dan gaan naam, e-mail en bedrag naar team@mazruns.be,
        om de schenker te bedanken. Lukt dat niet, dan krijgt de schenker toch de QR-code. */
-    if(FORMS.contactKey && (name || email)){
+    if(FORMS.giftenLijst){
+      /* Elke opgevraagde QR-code komt als rij in de lijst, ook zonder naam: zo kan Jolien bedragen vergelijken met de rekening */
+      try{ await fetch(FORMS.giftenLijst, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"},
+        body:JSON.stringify({sleutel:FORMS.lijstSleutel, naam:name, email, bedrag:FUND.amt, kilometer:FUND.km, mededeling:payMsg(name), nieuwsbrief:news, rekening:"KBC"})}); }catch(_){}
+    } else if(FORMS.contactKey && (name || email)){
       try{ await fetch("https://api.web3forms.com/submit", {method:"POST", headers:{"Content-Type":"application/json",Accept:"application/json"},
         body:JSON.stringify({access_key:FORMS.contactKey, subject:`mazruns.be: gift van ${eur(FUND.amt)}${name?` (${name})`:""}`, from_name:"mazruns.be",
           name:name||"(geen naam)", email:email||"(geen e-mail)", bedrag:eur(FUND.amt), kilometer:FUND.km, mededeling:payMsg(name), nieuwsbrief:news?"ja":"nee", botcheck:""})}); }catch(_){}
@@ -595,6 +605,13 @@ function wireGive(){
   document.querySelectorAll(".give-data .copy").forEach(b => b.addEventListener("click", async () => {
     try{ await navigator.clipboard.writeText($(b.dataset.copy).textContent); b.textContent = t("fund.pay.copied"); setTimeout(()=>b.textContent=t("fund.pay.copy"),1500); }catch(_){}
   }));
+}
+/* Totalen uit de Google Sheet ophalen (enkel twee bedragen) en de meter opnieuw tekenen */
+function loadFundTotals(){
+  if(!FORMS.giftenLijst || !$("meterBar") || /[?&]demo\b/.test(location.search)) return;
+  fetch(FORMS.giftenLijst+"?totaal=1").then(r=>r.json()).then(j=>{
+    FUND.raised = FUND.extra + (+j.ontvangen||0); FUND.pending = +j.gemeld||0; renderFund();
+  }).catch(()=>{});
 }
 function renderShop(){
   const c = $("products"); if(!c) return; c.innerHTML="";
@@ -625,7 +642,7 @@ function wireForms(){
     try{
       const r = await fetch("/api/nieuwsbrief", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({email:$("newsMail").value})});
       if(r.status === 503){ say("newsToast","news.wait"); n.reset(); }
-      else if(r.ok){ say("newsToast","news.ok"); n.reset(); }
+      else if(r.ok){ let st=""; try{ st=(await r.json()).status||""; }catch(_){} say("newsToast", st==="active" ? "news.ok.active" : "news.ok"); n.reset(); }
       else throw 0;
     }catch(_){ say("newsToast","news.err"); }
     btn.disabled = false;
@@ -638,7 +655,7 @@ function wireCalendar(){
 }
 function renderAll(){ renderTimeline(); renderPrep(); renderFaq(); renderRun(); renderLife(); renderCalendar(); renderNextEvent(); renderBlog(); renderPartners(); renderFund(); renderShop(); renderStatic(); }
 
-renderChrome(); wireForms(); wireCalendar(); wireBlog(); renderAll();
+renderChrome(); wireForms(); wireCalendar(); wireBlog(); renderAll(); loadFundTotals();
 
 /* every page opens at the top; the viewer otherwise restores the previous page's scroll position */
 try{ if("scrollRestoration" in history) history.scrollRestoration = "manual"; }catch(e){}
