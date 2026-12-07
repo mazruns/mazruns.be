@@ -59,10 +59,13 @@ nl:{
  "ptier.2":"Etappepartner","ptier.2.p":"Een week van de tocht op jouw naam. Vermelding in de kalender en in de video's van die etappe.",
  "ptier.3":"In natura","ptier.3.p":"Schoenen, kledij, voeding, verzekering. Alles wat de tocht lichter maakt.",
  "fund.crumb":"Steun","fund.title":"Koop een kilometer","fund.lede":"Elke kilometer van Eigen Koers is € 12 waard. Daarvan gaat € 10 naar Casa Legal en € 2 naar de tocht.",
- "fund.goal":"doel € 60.000","fund.note":"De betaalpagina volgt binnenkort.","fund.btn":"Steun","fund.split":"Waar je bijdrage naartoe gaat","fund.split.a":"naar de tocht","fund.split.b":"naar Casa Legal","fund.split.note":"5.000 kilometer × € 12 = € 60.000",
+ "fund.goal":"doel € 60.000","fund.note":"De betaalgegevens volgen binnenkort.",
+ "fund.form.privacy":"We bewaren je naam en e-mailadres om bij te houden wie Eigen Koers steunt.","fund.form.news":"Ik wil de nieuwsbrief van Eigen Koers ontvangen.","fund.form.btn":"Toon de QR-code",
+ "fund.pay":"Scan met je bankapp","fund.pay.amt":"Bedrag","fund.pay.to":"Begunstigde","fund.pay.iban":"Rekeningnummer","fund.pay.msg":"Mededeling","fund.pay.copy":"Kopieer","fund.pay.copied":"Gekopieerd",
+ "fund.pay.where":"Je gift komt op de rekening van Eigen Koers. Daarvan storten we € 10 per kilometer door naar Casa Legal.","fund.pay.thanks":"Dank je wel voor je steun.","fund.btn":"Steun","fund.split":"Waar je bijdrage naartoe gaat","fund.split.a":"naar de tocht","fund.split.b":"naar Casa Legal","fund.split.note":"5.000 kilometer × € 12 = € 60.000",
  "fund.faq":"Vragen",
  "ffaq.q1":"Wat gebeurt er als de tocht stopt?","ffaq.a1":"Dan gaat het deel voor Casa Legal er alsnog naartoe, en verantwoorden we het restant van het tochtbudget op deze pagina.",
- "ffaq.q2":"Krijg ik een fiscaal attest?","ffaq.a2":"Dat klaren we uit met Casa Legal voor het vertrek.",
+ "ffaq.q2":"Krijg ik een fiscaal attest?","ffaq.a2":"Binnenkort kan je voor een gift vanaf € 48 ook een fiscaal attest krijgen. Dat is nu nog niet mogelijk.",
  "ffaq.q3":"Kan ik als bedrijf steunen?","ffaq.a3":"Ja. Kijk bij Partners, of neem contact op.",
  "shop.crumb":"Shop","shop.title":"Neem iets mee","shop.lede":"Elke aankoop steunt de tocht. Het assortiment en de prijzen zijn voorlopig.","shop.btn":"In winkelmand","shop.soon":"binnenkort","shop.ship":"Verzending in België en Nederland. Afhalen in Leuven kan ook.",
  "contact.crumb":"Contact","contact.title":"Loop mee","contact.lede":"Pers, partners, en lopers die een stuk van de route willen meelopen.",
@@ -173,10 +176,13 @@ en:{
  "ptier.2":"Stage partner","ptier.2.p":"One week of the run in your name. Credited in the calendar and in that stage's videos.",
  "ptier.3":"In kind","ptier.3.p":"Shoes, clothing, food, insurance. Anything that makes the run lighter.",
  "fund.crumb":"Support","fund.title":"Buy a kilometre","fund.lede":"Every kilometre of Eigen Koers is worth €12. €10 of it goes to Casa Legal and €2 to the journey.",
- "fund.goal":"goal €60,000","fund.note":"The payment page is coming soon.","fund.btn":"Support","fund.split":"Where your contribution goes","fund.split.a":"to the journey","fund.split.b":"to Casa Legal","fund.split.note":"5,000 kilometres × €12 = €60,000",
+ "fund.goal":"goal €60,000","fund.note":"Payment details are coming soon.",
+ "fund.form.privacy":"We keep your name and email address to know who supports Eigen Koers.","fund.form.news":"I would like to receive the Eigen Koers newsletter.","fund.form.btn":"Show the QR code",
+ "fund.pay":"Scan with your banking app","fund.pay.amt":"Amount","fund.pay.to":"Beneficiary","fund.pay.iban":"Account number","fund.pay.msg":"Reference","fund.pay.copy":"Copy","fund.pay.copied":"Copied",
+ "fund.pay.where":"Your gift goes to the Eigen Koers account. From it, we transfer €10 per kilometre to Casa Legal.","fund.pay.thanks":"Thank you for your support.","fund.btn":"Support","fund.split":"Where your contribution goes","fund.split.a":"to the journey","fund.split.b":"to Casa Legal","fund.split.note":"5,000 kilometres × €12 = €60,000",
  "fund.faq":"Questions",
  "ffaq.q1":"What if the run stops?","ffaq.a1":"Casa Legal's share still goes to them, and we account for the remainder of the journey budget on this page.",
- "ffaq.q2":"Do I get a tax certificate?","ffaq.a2":"We'll settle this with Casa Legal before departure.",
+ "ffaq.q2":"Do I get a tax certificate?","ffaq.a2":"Soon you will be able to get a tax certificate for gifts of €48 or more. This is not possible yet.",
  "ffaq.q3":"Can my company contribute?","ffaq.a3":"Yes. See Partners, or get in touch.",
  "shop.crumb":"Shop","shop.title":"Take something with you","shop.lede":"Every purchase supports the run. Range and prices are provisional.","shop.btn":"Add to cart","shop.soon":"coming soon","shop.ship":"Shipping within Belgium and the Netherlands, or pick up in Leuven.",
  "contact.crumb":"Contact","contact.title":"Join the run","contact.lede":"Press, partners, and runners who'd like to join for part of the route.",
@@ -295,7 +301,7 @@ const TIMELINE = [
  {y:"1 mrt 2027",title:{nl:"Richting Iran",en:"Towards Iran"},txt:{nl:"Vertrek in Leuven, al lopend naar waar zijn leven begon.",en:"Departure from Leuven, running back to where his life began."}}
 ];
 /* ===== Inhoud uit content/*.json (via /admin bewerkbaar), gebundeld in assets/content.js ===== */
-const C = window.CONTENT || {deloop:{},kalender:{},blog:{},partners:{},shop:{},route:null};
+const C = window.CONTENT || {deloop:{},kalender:{},blog:{},partners:{},shop:{},route:null,steun:{}};
 const RUNCARDS = [];
 const PREP = (C.deloop.voorbereiding||[]).map(p=>({y:p.periode,title:p.titel,txt:p.tekst}));
 const FAQ = C.deloop.faq||[];
@@ -317,10 +323,13 @@ const POSTS = (C.blog.berichten||[]).map(p=>({date:String(p.datum||"").slice(0,1
   .sort((a,b)=>b.date.localeCompare(a.date));
 const PARTNERS = (C.partners.partners||[]).map(p=>({real:true,name:p.naam,role:p.rol,url:p.url,logo:p.logo}))
   .concat(Array.from({length:+(C.partners.lege_plekken||0)},()=>({slot:true})));
-/* Steun. raised: het opgehaalde bedrag, met de hand bij te werken. payUrl: adres van de betaalpagina (leeg = nog niet klaar). */
+/* Steun. raised, iban en holder komen uit content/steun.json (via /admin). Zolang holder leeg is, toont de steunpagina geen QR-code.
+   De QR-code is een Europese betaal-QR (EPC): bankapps vullen er rekening, naam, bedrag en mededeling mee in. */
 /* Formulieren. contactKey: de Web3Forms-sleutel voor team@mazruns.be (mag publiek). Leeg = formulier toont enkel een bevestiging. De nieuwsbrief loopt via functions/api/nieuwsbrief.js. */
 const FORMS = {contactKey:"4c6d2e00-7b05-4a22-baf3-506e36a8358f"};
-const FUND = {raised:0, goal:60000, perKm:12, toCause:10, toRun:2, maxKm:500, payUrl:""};
+const ST = C.steun||{}, ACC = ST.rekening||{};
+const FUND = {raised:+ST.opgehaald||0, goal:60000, perKm:12, toCause:10, toRun:2, maxKm:500,
+  iban:String(ACC.iban||"").replace(/\s+/g,"").toUpperCase(), holder:String(ACC.naam||"").trim()};
 const IMG = "assets/img/";
 const LIFE = [
  {img:"kitchen-cut.jpg",title:{nl:"De kok",en:"The cook"},meta:{nl:"Gezonde voeding als basis",en:"Healthy food as the foundation"},credit:"Elke Smit"},
@@ -534,11 +543,57 @@ function renderFund(){
     const ad = $("meterAdd"); ad.style.left = pct+"%"; ad.style.width = `max(8px, ${add}%)`;
     const tag = $("meterTag"); tag.textContent = "+ "+eur(amt); tag.style.left = Math.min(94, Math.max(6, pct+add))+"%";
     const btn = $("giveBtn"); btn.textContent = t("fund.give.btn").replace("{a}", eur(amt));
-    btn.href = FUND.payUrl ? `${FUND.payUrl}${FUND.payUrl.includes("?")?"&":"?"}bedrag=${amt}` : "#";
+    FUND.amt = amt; FUND.km = km;
+    $("givePay").hidden = true;
   };
   if(!r.dataset.wired){ r.dataset.wired = 1; r.addEventListener("input", upd);
-    $("giveBtn").addEventListener("click", e => { if(!FUND.payUrl){ e.preventDefault(); $("payNote").classList.add("flash"); setTimeout(()=>$("payNote").classList.remove("flash"),900); } }); }
+    $("giveBtn").addEventListener("click", e => { e.preventDefault();
+      if(!payReady()){ $("payNote").classList.add("flash"); setTimeout(()=>$("payNote").classList.remove("flash"),900); return; }
+      $("giveForm").hidden = false; $("g-name").focus(); });
+    wireGive(); }
+  $("payNote").hidden = payReady();
   upd();
+}
+const payReady = () => !!(FUND.holder && /^[A-Z]{2}\d{2}[A-Z0-9]{8,30}$/.test(FUND.iban));
+const ibanFmt = x => x.replace(/(.{4})/g,"$1 ").trim();
+const payMsg = name => ("Eigen Koers gift " + (name||"")).replace(/\s+/g," ").trim().slice(0,140);
+/* Europese betaal-QR (EPC069-12, versie 002, UTF-8): naam max 70 tekens, vrije mededeling max 140 */
+function epcPayload(amt, msg){
+  return ["BCD","002","1","SCT","",FUND.holder.slice(0,70),FUND.iban,"EUR"+amt.toFixed(2),"","",msg].join("\n");
+}
+function showPay(name){
+  const amt = FUND.amt, msg = payMsg(name);
+  $("payAmt").textContent = eur(amt); $("payTo").textContent = FUND.holder;
+  $("payIban").textContent = ibanFmt(FUND.iban); $("payMsg").textContent = msg;
+  const box = $("giveQr"); box.innerHTML = "";
+  if(window.qrcode){
+    qrcode.stringToBytes = qrcode.stringToBytesFuncs["UTF-8"];
+    const q = qrcode(0,"M"); q.addData(epcPayload(amt,msg),"Byte"); q.make();
+    box.innerHTML = q.createSvgTag({cellSize:5, margin:4, scalable:true});
+  }
+  $("givePay").hidden = false; $("giveForm").hidden = true;
+  $("givePay").scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+function wireGive(){
+  const f = $("giveForm"); if(!f) return;
+  f.addEventListener("submit", async e => {
+    e.preventDefault();
+    const name = $("g-name").value.trim(), email = $("g-email").value.trim(), news = $("g-news").checked && !!email;
+    /* Nieuwsbrief enkel als de schenker het vakje zelf aanvinkt (een vooraf aangevinkt vakje is geen geldige toestemming) */
+    if(news){ try{ await fetch("/api/nieuwsbrief", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({email})}); }catch(_){} }
+    const btn = f.querySelector("button"); btn.disabled = true;
+    /* Naam en e-mail zijn niet verplicht (anoniem geven kan). Is er iets ingevuld, dan gaan naam, e-mail en bedrag naar team@mazruns.be,
+       om de schenker te bedanken. Lukt dat niet, dan krijgt de schenker toch de QR-code. */
+    if(FORMS.contactKey && (name || email)){
+      try{ await fetch("https://api.web3forms.com/submit", {method:"POST", headers:{"Content-Type":"application/json",Accept:"application/json"},
+        body:JSON.stringify({access_key:FORMS.contactKey, subject:`mazruns.be: gift van ${eur(FUND.amt)}${name?` (${name})`:""}`, from_name:"mazruns.be",
+          name:name||"(geen naam)", email:email||"(geen e-mail)", bedrag:eur(FUND.amt), kilometer:FUND.km, mededeling:payMsg(name), nieuwsbrief:news?"ja":"nee", botcheck:""})}); }catch(_){}
+    }
+    btn.disabled = false; showPay(name);
+  });
+  document.querySelectorAll(".give-data .copy").forEach(b => b.addEventListener("click", async () => {
+    try{ await navigator.clipboard.writeText($(b.dataset.copy).textContent); b.textContent = t("fund.pay.copied"); setTimeout(()=>b.textContent=t("fund.pay.copy"),1500); }catch(_){}
+  }));
 }
 function renderShop(){
   const c = $("products"); if(!c) return; c.innerHTML="";

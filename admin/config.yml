@@ -162,6 +162,20 @@ collections:
                         raster_image: { format: webp, quality: 85, width: 2000, height: 2000 }
               - { name: fotograaf, label: Fotograaf van de hoofdfoto, widget: string, required: false }
 
+      - name: steun
+        label: Steun
+        file: content/steun.json
+        format: json
+        fields:
+          - { name: opgehaald, label: "Opgehaald bedrag (in euro)", widget: number, value_type: int, min: 0, default: 0, hint: "Het bedrag dat in de meter staat. Werk het bij met wat er op de rekening binnengekomen is." }
+          - name: rekening
+            label: Rekening voor giften
+            widget: object
+            hint: "Deze gegevens komen in de QR-code. Zolang de naam leeg is, toont de steunpagina nog geen QR-code."
+            fields:
+              - { name: iban, label: Rekeningnummer (IBAN), widget: string }
+              - { name: naam, label: "Naam van de rekeninghouder, precies zoals bij de bank", widget: string, required: false }
+
       - name: partners
         label: Partners
         file: content/partners.json
