@@ -82,7 +82,7 @@ Communicatiestrategie (afspraak met Jolien, 24 november 2026). Elk kanaal heeft 
 ## Stijl
 
 - Merkkleuren (uit het logo): navy `#123C74` en bordeaux `#722F2B` zijn de twee merkkleuren, goud `#C98B3B` is de accentkleur. Zand `#F1EDE6` is de achtergrond. Afgeleid: tekst `#14213A`, licht goud `#E3A853` (tekst op foto's, navy en bordeaux), donker bordeaux `#5E2622` (kaarten op bordeaux), donker zand `#E7E1D6`. Goud nooit als tekstkleur op een lichte achtergrond (te weinig contrast). Het oude roest en salie zijn vervallen. Alle kleuren staan als variabelen bovenaan `site.css`; gebruik die variabelen.
-- Logo: de feniks (donkere feniks op blauw, gouden bergen) staat links in de kop van elke pagina, `assets/img/logo.png`, 44 px op gsm en 52 px op desktop. Naam en ondertitel ernaast zijn even lang: naam `.85rem` met `.18em` letterafstand, ondertitel `.55rem` met `.062em` (keuze van Jolien, 7 december 2026). Pas je één van die waarden aan, reken de andere dan opnieuw uit zodat beide regels even lang blijven.
+- Logo: de feniks (gouden feniks op bordeaux cirkel) staat links in de kop van elke pagina, `assets/img/logo.png`, 44 px op gsm en 52 px op desktop. Naam en ondertitel ernaast zijn even lang: naam `.85rem` met `.18em` letterafstand, ondertitel `.55rem` met `.062em` (keuze van Jolien, 7 december 2026). Pas je één van die waarden aan, reken de andere dan opnieuw uit zodat beide regels even lang blijven.
 - Lettertypes: Barlow Condensed (koppen), Barlow (tekst), IBM Plex Mono (labels), Vazirmatn (Farsi).
 - Schrijf kort, concreet en warm. Liever zijn eigen woorden dan een slogan. Geen gedachtestreepjes (—).
 
