@@ -78,7 +78,7 @@ PAGES["index"] = ("home", "Eigen Koers · Mazruns", hero(
   "hero-dunes.jpg","68% 55%","hero.eyebrow","Eigen Koers · Leuven → Iran · vertrek 1 maart 2027",
   '<span data-t="story.title.a">Ooit moest hij vluchten.</span><br><em data-t="story.title.b">Nu loopt hij terug.</em>',
   "hero.sub","Elke dag een marathon, van België naar Iran",
-  "hero.lede","Ooit liep Maziar Toghraie weg uit Iran, omdat blijven geen optie meer was. Op 1 maart 2027 vertrekt hij opnieuw. Deze keer loopt hij van België naar Iran. Vier tot zes maanden onderweg, elke dag een marathon.",
+  "hero.lede","Ooit liep Maziar Toghraie weg uit Iran, omdat blijven geen optie meer was. Op 1 maart 2027 vertrekt hij opnieuw. Deze keer loopt hij van België naar Iran. Vier maanden onderweg, elke dag een marathon.",
   '<a class="btn fill" href="steun.html" data-t="home.support">Steun een kilometer</a><a class="btn" href="verhaal.html" data-t="home.read">Lees zijn verhaal</a>',
   credit="Marathon des Sables", mobile_img="dune-ridge.jpg", mobile_pos="48% 50%") + f'''
 <section class="band"><div class="wrap">

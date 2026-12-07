@@ -4,7 +4,7 @@ Lees dit volledig voor je iets aan deze site verandert. De afspraken hieronder k
 
 ## Waarover gaat het
 
-Website van Maziar Toghraie. Hij vluchtte ooit uit Iran en loopt vanaf 1 maart 2027 (voorlopige datum) van Leuven naar Iran, vier tot zes maanden, elke dag een marathon.
+Website van Maziar Toghraie. Hij vluchtte ooit uit Iran en loopt vanaf 1 maart 2027 (voorlopige datum) van Leuven naar Iran, ongeveer vier maanden, elke dag een marathon.
 
 - Beheer: Jolien beslist over de site en zet zelf alles live (met haar Claude). Hans De Reydt leest mee en helpt bij technische vragen, maar hoeft niets goed te keuren. Maziar beheert zelf niets.
 - Mailadres van het team: team@mazruns.be
