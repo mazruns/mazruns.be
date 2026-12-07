@@ -585,8 +585,7 @@ function wireGive(){
   f.addEventListener("submit", async e => {
     e.preventDefault();
     const name = $("g-name").value.trim(), email = $("g-email").value.trim(), news = $("g-news").checked && !!email;
-    /* Het vakje staat standaard aan (keuze van Jolien). Flodesk stuurt eerst een bevestigingsmail (double opt-in):
-       pas wie daarin bevestigt, krijgt de nieuwsbrief. */
+    /* Het vakje staat standaard uit: wie het zelf aanvinkt, geeft toestemming. Geen bevestigingsmail van Flodesk. */
     if(news){ try{ await fetch("/api/nieuwsbrief", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({email, name})}); }catch(_){} }
     const btn = f.querySelector("button"); btn.disabled = true;
     /* Naam en e-mail zijn niet verplicht (anoniem geven kan). Is er iets ingevuld, dan gaan naam, e-mail en bedrag naar team@mazruns.be,
@@ -642,7 +641,7 @@ function wireForms(){
     try{
       const r = await fetch("/api/nieuwsbrief", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({email:$("newsMail").value})});
       if(r.status === 503){ say("newsToast","news.wait"); n.reset(); }
-      else if(r.ok){ let st=""; try{ st=(await r.json()).status||""; }catch(_){} say("newsToast", st==="active" ? "news.ok.active" : "news.ok"); n.reset(); }
+      else if(r.ok){ let st=""; try{ st=(await r.json()).status||""; }catch(_){} say("newsToast", "news.ok.active"); n.reset(); }
       else throw 0;
     }catch(_){ say("newsToast","news.err"); }
     btn.disabled = false;

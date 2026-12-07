@@ -52,7 +52,7 @@ export async function onRequestPost({ request, env }) {
       first_name: name ? name.split(/\s+/)[0] : undefined,
       last_name: name.includes(" ") ? name.split(/\s+/).slice(1).join(" ") : undefined,
       segment_ids: [SEGMENT_ID],
-      double_optin: true,
+      double_optin: false,  // geen bevestigingsmail (die kwam van Holistic House); toestemming = zelf aangevinkt vakje of zelf ingevuld formulier
     }),
   });
   // Bij een fout gaat de reden van Flodesk mee in het antwoord (zichtbaar in de netwerktab van de browser), om te kunnen zoeken.
