@@ -327,6 +327,7 @@ details p{margin-top:.7rem;color:var(--muted)}
 .form input:focus,.form textarea:focus,.form select:focus{border-color:var(--ink);outline:none}
 .form textarea{min-height:6rem;resize:vertical}
 .toast{font-family:var(--mono);font-size:.85rem;color:var(--accent-ink)}
+.dark .toast,.wine .toast{color:var(--accent-bright)}
 .news{display:grid;gap:1rem;max-width:34em}
 .news form{display:flex;gap:.6rem;flex-wrap:wrap}
 .news input{flex:1;min-width:12em;font:inherit;padding:.8rem 1rem;border:1.5px solid rgba(255,255,255,.3);border-radius:10px;background:rgba(255,255,255,.06);color:#fff}
