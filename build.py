@@ -292,7 +292,9 @@ PAGES["steun"] = ("steun", "Steun · Eigen Koers · Mazruns", hero(
       <div><button class="btn fill accent" type="submit" data-t="fund.form.btn">Toon de QR-code</button></div>
     </form>
     <div class="give-pay" id="givePay" hidden>
-      <p class="label" data-t="fund.pay">Scan met je bankapp</p>
+      <p class="label only-desk" data-t="fund.pay">Scan met je bankapp</p>
+      <p class="label only-gsm pay-gsm" data-t="fund.pay.gsm">Overschrijven in je bankapp</p>
+      <p class="note only-gsm qr-note" data-t="fund.pay.qr">Op een ander toestel? Scan deze code met je bankapp.</p>
       <div class="give-qr" id="giveQr" role="img" aria-label="QR-code"></div>
       <dl class="give-data">
         <div><dt data-t="fund.pay.amt">Bedrag</dt><dd id="payAmt"></dd></div>

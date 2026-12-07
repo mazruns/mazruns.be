@@ -270,6 +270,12 @@ html[dir="rtl"] .photo .credit{inset:auto auto 8px 10px}
 .give-data dd{margin:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 .give-data .copy{font:inherit;font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;background:none;border:1px solid var(--line);border-radius:6px;padding:.15rem .45rem;color:var(--ink);cursor:pointer;margin-left:.3rem}
 @media (max-width:480px){.give-data div{grid-template-columns:1fr;gap:.1rem}}
+.only-gsm{display:none}
+@media (max-width:700px){
+  .only-gsm{display:block}.only-desk{display:none}
+  .give-pay>*{order:5}.give-pay>.pay-gsm{order:1}.give-pay>.give-data{order:2}.give-pay>.qr-note{order:3;margin-bottom:-.4rem}.give-pay>.give-qr{order:4;width:min(170px,55%)}
+  .give-data .copy{font-size:.78rem;padding:.5rem .9rem;margin:.35rem 0 0;display:inline-block}
+}
 .km-split{display:grid;gap:2rem}
 @media (min-width:900px){.km-split{grid-template-columns:1fr 1fr;align-items:center;gap:4rem}}
 .coins{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:420px}
