@@ -60,7 +60,7 @@ nl:{
  "ptier.3":"In natura","ptier.3.p":"Schoenen, kledij, voeding, verzekering. Alles wat de tocht lichter maakt.",
  "fund.crumb":"Steun","fund.title":"Koop een kilometer","fund.lede":"Elke kilometer van Eigen Koers is € 12 waard. Daarvan gaat € 10 naar Casa Legal en € 2 naar de tocht.",
  "fund.goal":"doel € 60.000","fund.note":"De betaalgegevens volgen binnenkort.",
- "fund.form.privacy":"We gebruiken je naam en e-mailadres alleen om je persoonlijk te bedanken.","fund.form.btn":"Toon de QR-code",
+ "fund.form.privacy":"We bewaren je naam en e-mailadres om bij te houden wie Eigen Koers steunt.","fund.form.news":"Ik wil de nieuwsbrief van Eigen Koers ontvangen.","fund.form.btn":"Toon de QR-code",
  "fund.pay":"Scan met je bankapp","fund.pay.amt":"Bedrag","fund.pay.to":"Begunstigde","fund.pay.iban":"Rekeningnummer","fund.pay.msg":"Mededeling","fund.pay.copy":"Kopieer","fund.pay.copied":"Gekopieerd",
  "fund.pay.where":"Je gift komt op de rekening van Eigen Koers. Daarvan storten we € 10 per kilometer door naar Casa Legal.","fund.pay.thanks":"Dank je wel voor je steun.","fund.btn":"Steun","fund.split":"Waar je bijdrage naartoe gaat","fund.split.a":"naar de tocht","fund.split.b":"naar Casa Legal","fund.split.note":"5.000 kilometer × € 12 = € 60.000",
  "fund.faq":"Vragen",
@@ -177,7 +177,7 @@ en:{
  "ptier.3":"In kind","ptier.3.p":"Shoes, clothing, food, insurance. Anything that makes the run lighter.",
  "fund.crumb":"Support","fund.title":"Buy a kilometre","fund.lede":"Every kilometre of Eigen Koers is worth €12. €10 of it goes to Casa Legal and €2 to the journey.",
  "fund.goal":"goal €60,000","fund.note":"Payment details are coming soon.",
- "fund.form.privacy":"We only use your name and email address to thank you personally.","fund.form.btn":"Show the QR code",
+ "fund.form.privacy":"We keep your name and email address to know who supports Eigen Koers.","fund.form.news":"I would like to receive the Eigen Koers newsletter.","fund.form.btn":"Show the QR code",
  "fund.pay":"Scan with your banking app","fund.pay.amt":"Amount","fund.pay.to":"Beneficiary","fund.pay.iban":"Account number","fund.pay.msg":"Reference","fund.pay.copy":"Copy","fund.pay.copied":"Copied",
  "fund.pay.where":"Your gift goes to the Eigen Koers account. From it, we transfer €10 per kilometre to Casa Legal.","fund.pay.thanks":"Thank you for your support.","fund.btn":"Support","fund.split":"Where your contribution goes","fund.split.a":"to the journey","fund.split.b":"to Casa Legal","fund.split.note":"5,000 kilometres × €12 = €60,000",
  "fund.faq":"Questions",
@@ -578,14 +578,16 @@ function wireGive(){
   const f = $("giveForm"); if(!f) return;
   f.addEventListener("submit", async e => {
     e.preventDefault();
-    const name = $("g-name").value.trim(), email = $("g-email").value.trim();
+    const name = $("g-name").value.trim(), email = $("g-email").value.trim(), news = $("g-news").checked && !!email;
+    /* Nieuwsbrief enkel als de schenker het vakje zelf aanvinkt (een vooraf aangevinkt vakje is geen geldige toestemming) */
+    if(news){ try{ await fetch("/api/nieuwsbrief", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({email})}); }catch(_){} }
     const btn = f.querySelector("button"); btn.disabled = true;
     /* Naam en e-mail zijn niet verplicht (anoniem geven kan). Is er iets ingevuld, dan gaan naam, e-mail en bedrag naar team@mazruns.be,
        om de schenker te bedanken. Lukt dat niet, dan krijgt de schenker toch de QR-code. */
     if(FORMS.contactKey && (name || email)){
       try{ await fetch("https://api.web3forms.com/submit", {method:"POST", headers:{"Content-Type":"application/json",Accept:"application/json"},
         body:JSON.stringify({access_key:FORMS.contactKey, subject:`mazruns.be: gift van ${eur(FUND.amt)}${name?` (${name})`:""}`, from_name:"mazruns.be",
-          name:name||"(geen naam)", email:email||"(geen e-mail)", bedrag:eur(FUND.amt), kilometer:FUND.km, mededeling:payMsg(name), botcheck:""})}); }catch(_){}
+          name:name||"(geen naam)", email:email||"(geen e-mail)", bedrag:eur(FUND.amt), kilometer:FUND.km, mededeling:payMsg(name), nieuwsbrief:news?"ja":"nee", botcheck:""})}); }catch(_){}
     }
     btn.disabled = false; showPay(name);
   });

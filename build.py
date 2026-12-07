@@ -278,7 +278,7 @@ PAGES["steun"] = ("steun", "Steun · Eigen Koers · Mazruns", hero(
   <div class="give-card">
     <p class="label" data-t="fund.your">Jouw bijdrage</p>
     <div class="give-out"><span class="amt" id="giveAmt">€ 120</span><span class="kms" id="giveKm">10 kilometer</span></div>
-    <input type="range" class="give-range" id="giveRange" min="0" max="100" step="0.1" value="13.4" aria-label="Kies je bedrag">
+    <input type="range" class="give-range" id="giveRange" min="0" max="100" step="0.1" value="4.5" aria-label="Kies je bedrag">
     <div class="range-ends"><span id="rangeMin">€ 12</span><span id="rangeMax">€ 6.000</span></div>
     <p class="give-split" id="giveSplit"></p>
     <a class="btn fill accent" id="giveBtn" href="#giveForm">Steun</a>
@@ -286,7 +286,8 @@ PAGES["steun"] = ("steun", "Steun · Eigen Koers · Mazruns", hero(
     <form class="form give-form" id="giveForm" hidden>
       <label><span data-t="form.name">Naam</span><input id="g-name" name="name" autocomplete="name" maxlength="60"></label>
       <label><span data-t="form.email">E-mail</span><input id="g-email" name="email" type="email" autocomplete="email"></label>
-      <p class="note" data-t="fund.form.privacy">We gebruiken je naam en e-mailadres alleen om je persoonlijk te bedanken.</p>
+      <label class="check"><input type="checkbox" id="g-news"><span data-t="fund.form.news">Ik wil de nieuwsbrief van Eigen Koers ontvangen.</span></label>
+      <p class="note" data-t="fund.form.privacy">We bewaren je naam en e-mailadres om bij te houden wie Eigen Koers steunt.</p>
       <div><button class="btn fill accent" type="submit" data-t="fund.form.btn">Toon de QR-code</button></div>
     </form>
     <div class="give-pay" id="givePay" hidden>
