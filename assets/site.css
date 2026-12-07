@@ -79,9 +79,12 @@ html[dir="rtl"] .photo .credit{inset:auto auto 8px 10px}
 /* nav */
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.8rem}
-.brand{text-decoration:none;color:var(--ink);display:grid;line-height:1.1}
-.brand b{font-family:var(--mono);font-weight:500;font-size:.9rem;letter-spacing:.18em;text-transform:uppercase}
-.brand small{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.brand{text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:.7rem;line-height:1.15}
+.brand img{width:44px;height:44px;display:block;flex-shrink:0}
+.brand span{display:grid;white-space:nowrap}
+.brand b{font-family:var(--mono);font-weight:500;font-size:.85rem;letter-spacing:.18em;text-transform:uppercase}
+.brand small{font-family:var(--mono);font-size:.55rem;letter-spacing:.062em;text-transform:uppercase;color:var(--muted)}
+@media (min-width:900px){ .brand img{width:52px;height:52px} }
 .nav .right{display:flex;align-items:center;gap:1rem}
 @media (max-width:899px){
   .nav .bar{flex-wrap:wrap}
