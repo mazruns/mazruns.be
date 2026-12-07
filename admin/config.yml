@@ -167,7 +167,7 @@ collections:
         file: content/steun.json
         format: json
         fields:
-          - { name: opgehaald, label: "Opgehaald bedrag (in euro)", widget: number, value_type: int, min: 0, default: 0, hint: "Het bedrag dat in de meter staat. Werk het bij met wat er op de rekening binnengekomen is." }
+          - { name: opgehaald, label: "Extra bedrag buiten de giftenlijst (in euro)", widget: number, value_type: int, min: 0, default: 0, hint: "De meter telt automatisch alle giften die je in de Google Sheet 'Giften Eigen Koers' als Ontvangen aanvinkt. Vul hier enkel giften in die niet in die lijst staan (bv. cash of een overschrijving zonder de site). Meestal 0." }
           - name: rekening
             label: Rekening voor giften
             widget: object

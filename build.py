@@ -271,9 +271,10 @@ PAGES["steun"] = ("steun", "Steun · Eigen Koers · Mazruns", hero(
   <div class="give-meter">
     <p class="label" data-t="fund.meter">Samen naar € 60.000</p>
     <h2 data-t="fund.meter.h">Elke kilometer telt.</h2>
-    <div class="meter big" aria-hidden="true"><i id="meterBar"></i><b id="meterAdd"></b><span class="tag" id="meterTag"></span></div>
+    <div class="meter big" aria-hidden="true"><i id="meterBar"></i><s id="meterPend"></s><b id="meterAdd"></b><span class="tag" id="meterTag"></span></div>
     <div class="amounts big"><span><strong id="raised">€ 0</strong> <span data-t="fund.raised">ingezameld</span></span><span id="goal" data-t="fund.goal">doel € 60.000</span></div>
     <p class="note" id="kmDone"></p>
+    <p class="note pend-note" id="pendNote" hidden></p>
   </div>
   <div class="give-card">
     <p class="label" data-t="fund.your">Jouw bijdrage</p>
