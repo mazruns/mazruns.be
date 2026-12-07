@@ -287,12 +287,14 @@ PAGES["steun"] = ("steun", "Steun · Eigen Koers · Mazruns", hero(
     <form class="form give-form" id="giveForm" hidden>
       <label><span data-t="form.name">Naam</span><input id="g-name" name="name" autocomplete="name" maxlength="60"></label>
       <label><span data-t="form.email">E-mail</span><input id="g-email" name="email" type="email" autocomplete="email"></label>
-      <label class="check"><input type="checkbox" id="g-news" checked><span data-t="fund.form.news">Ik wil de nieuwsbrief van Eigen Koers ontvangen.</span></label>
+      <label class="check"><input type="checkbox" id="g-news"><span data-t="fund.form.news">Ik wil de nieuwsbrief van Eigen Koers ontvangen.</span></label>
       <p class="note" data-t="fund.form.privacy">We bewaren je naam en e-mailadres om bij te houden wie Eigen Koers steunt.</p>
       <div><button class="btn fill accent" type="submit" data-t="fund.form.btn">Toon de QR-code</button></div>
     </form>
     <div class="give-pay" id="givePay" hidden>
-      <p class="label" data-t="fund.pay">Scan met je bankapp</p>
+      <p class="label only-desk" data-t="fund.pay">Scan met je bankapp</p>
+      <p class="label only-gsm pay-gsm" data-t="fund.pay.gsm">Overschrijven in je bankapp</p>
+      <p class="note only-gsm qr-note" data-t="fund.pay.qr">Op een ander toestel? Scan deze code met je bankapp.</p>
       <div class="give-qr" id="giveQr" role="img" aria-label="QR-code"></div>
       <dl class="give-data">
         <div><dt data-t="fund.pay.amt">Bedrag</dt><dd id="payAmt"></dd></div>

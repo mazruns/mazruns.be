@@ -61,7 +61,7 @@ nl:{
  "fund.crumb":"Steun","fund.title":"Koop een kilometer","fund.lede":"Elke kilometer van Eigen Koers is € 12 waard. Daarvan gaat € 10 naar Casa Legal en € 2 naar de tocht.",
  "fund.goal":"doel € 60.000","fund.note":"De betaalgegevens volgen binnenkort.",
  "fund.form.privacy":"We bewaren je naam en e-mailadres om bij te houden wie Eigen Koers steunt.","fund.form.news":"Ik wil de nieuwsbrief van Eigen Koers ontvangen.","fund.form.btn":"Toon de QR-code",
- "fund.pay":"Scan met je bankapp","fund.pay.amt":"Bedrag","fund.pay.to":"Begunstigde","fund.pay.iban":"Rekeningnummer","fund.pay.msg":"Mededeling","fund.pay.copy":"Kopieer","fund.pay.copied":"Gekopieerd",
+ "fund.pay":"Scan met je bankapp","fund.pay.gsm":"Overschrijven in je bankapp","fund.pay.qr":"Op een ander toestel? Scan deze code met je bankapp.","fund.pay.amt":"Bedrag","fund.pay.to":"Begunstigde","fund.pay.iban":"Rekeningnummer","fund.pay.msg":"Mededeling","fund.pay.copy":"Kopieer","fund.pay.copied":"Gekopieerd",
  "fund.pay.where":"Je gift komt op de rekening van Eigen Koers. Daarvan storten we € 10 per kilometer door naar Casa Legal.","fund.pay.thanks":"Dank je wel voor je steun.","fund.btn":"Steun","fund.split":"Waar je bijdrage naartoe gaat","fund.split.a":"naar de tocht","fund.split.b":"naar Casa Legal","fund.split.note":"5.000 kilometer × € 12 = € 60.000",
  "fund.faq":"Vragen",
  "ffaq.q1":"Wat gebeurt er als de tocht stopt?","ffaq.a1":"Dan gaat het deel voor Casa Legal er alsnog naartoe, en verantwoorden we het restant van het tochtbudget op deze pagina.",
@@ -122,7 +122,7 @@ nl:{
  "fund.range":"Kies je bedrag",
  "fund.your":"Jouw bijdrage",
  "fund.km.done":"{n} van de {t} kilometer gesteund",
- "fund.raised":"ingezameld","fund.pend":"{a} toegezegd, nog niet ontvangen",
+ "fund.raised":"ingezameld","fund.pend":"{a} toegezegd",
  "fund.meter.h":"Elke kilometer telt.",
  "fund.meter":"Samen naar € 60.000",
  "fund.split.b.t":"€ 50.000 in totaal",
@@ -178,7 +178,7 @@ en:{
  "fund.crumb":"Support","fund.title":"Buy a kilometre","fund.lede":"Every kilometre of Eigen Koers is worth €12. €10 of it goes to Casa Legal and €2 to the journey.",
  "fund.goal":"goal €60,000","fund.note":"Payment details are coming soon.",
  "fund.form.privacy":"We keep your name and email address to know who supports Eigen Koers.","fund.form.news":"I would like to receive the Eigen Koers newsletter.","fund.form.btn":"Show the QR code",
- "fund.pay":"Scan with your banking app","fund.pay.amt":"Amount","fund.pay.to":"Beneficiary","fund.pay.iban":"Account number","fund.pay.msg":"Reference","fund.pay.copy":"Copy","fund.pay.copied":"Copied",
+ "fund.pay":"Scan with your banking app","fund.pay.gsm":"Transfer in your banking app","fund.pay.qr":"On another device? Scan this code with your banking app.","fund.pay.amt":"Amount","fund.pay.to":"Beneficiary","fund.pay.iban":"Account number","fund.pay.msg":"Reference","fund.pay.copy":"Copy","fund.pay.copied":"Copied",
  "fund.pay.where":"Your gift goes to the Eigen Koers account. From it, we transfer €10 per kilometre to Casa Legal.","fund.pay.thanks":"Thank you for your support.","fund.btn":"Support","fund.split":"Where your contribution goes","fund.split.a":"to the journey","fund.split.b":"to Casa Legal","fund.split.note":"5,000 kilometres × €12 = €60,000",
  "fund.faq":"Questions",
  "ffaq.q1":"What if the run stops?","ffaq.a1":"Casa Legal's share still goes to them, and we account for the remainder of the journey budget on this page.",
@@ -239,7 +239,7 @@ en:{
  "fund.range":"Choose your amount",
  "fund.your":"Your contribution",
  "fund.km.done":"{n} of {t} kilometres supported",
- "fund.raised":"raised","fund.pend":"{a} pledged, not yet received",
+ "fund.raised":"raised","fund.pend":"{a} pledged",
  "fund.meter.h":"Every kilometre counts.",
  "fund.meter":"Together towards €60,000",
  "fund.split.b.t":"€50,000 in total",
@@ -532,9 +532,10 @@ function renderFund(){
   const pendPct = Math.min(100-pct, pending/FUND.goal*100);
   requestAnimationFrame(()=>{ bar.style.width = pct+"%"; const pe=$("meterPend"); pe.style.left = pct+"%"; pe.style.width = pendPct+"%"; });
   const pn = $("pendNote"); pn.hidden = !(pending>0); pn.textContent = t("fund.pend").replace("{a}", eur(pending));
-  $("raised").textContent = eur(raised);
+  const total = raised + pending; /* bij het totaal: bevestigd + toegezegd, zodat een schenker zijn gift meteen ziet */
+  $("raised").textContent = eur(total);
   $("goal").textContent = t("fund.goal");
-  $("kmDone").textContent = t("fund.km.done").replace("{n}", nf(Math.floor(raised/FUND.perKm))).replace("{t}", nf(Math.round(FUND.goal/FUND.perKm)));
+  $("kmDone").textContent = t("fund.km.done").replace("{n}", nf(Math.floor(total/FUND.perKm))).replace("{t}", nf(Math.round(FUND.goal/FUND.perKm)));
   const r = $("giveRange"); if(!r) return;
   const kmOf = v => Math.max(1, Math.round(1 + (FUND.maxKm-1)*Math.pow(v/100,2)));
   $("rangeMin").textContent = eur(FUND.perKm); $("rangeMax").textContent = eur(FUND.maxKm*FUND.perKm);
@@ -585,8 +586,7 @@ function wireGive(){
   f.addEventListener("submit", async e => {
     e.preventDefault();
     const name = $("g-name").value.trim(), email = $("g-email").value.trim(), news = $("g-news").checked && !!email;
-    /* Het vakje staat standaard aan (keuze van Jolien). Flodesk stuurt eerst een bevestigingsmail (double opt-in):
-       pas wie daarin bevestigt, krijgt de nieuwsbrief. */
+    /* Het vakje staat standaard uit: wie het zelf aanvinkt, geeft toestemming. Geen bevestigingsmail van Flodesk. */
     if(news){ try{ await fetch("/api/nieuwsbrief", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({email, name})}); }catch(_){} }
     const btn = f.querySelector("button"); btn.disabled = true;
     /* Naam en e-mail zijn niet verplicht (anoniem geven kan). Is er iets ingevuld, dan gaan naam, e-mail en bedrag naar team@mazruns.be,
@@ -642,7 +642,7 @@ function wireForms(){
     try{
       const r = await fetch("/api/nieuwsbrief", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({email:$("newsMail").value})});
       if(r.status === 503){ say("newsToast","news.wait"); n.reset(); }
-      else if(r.ok){ let st=""; try{ st=(await r.json()).status||""; }catch(_){} say("newsToast", st==="active" ? "news.ok.active" : "news.ok"); n.reset(); }
+      else if(r.ok){ let st=""; try{ st=(await r.json()).status||""; }catch(_){} say("newsToast", "news.ok.active"); n.reset(); }
       else throw 0;
     }catch(_){ say("newsToast","news.err"); }
     btn.disabled = false;
