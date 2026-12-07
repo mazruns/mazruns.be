@@ -252,6 +252,17 @@ html[dir="rtl"] .photo .credit{inset:auto auto 8px 10px}
 .give-split{font-family:var(--mono);font-size:.76rem;letter-spacing:.04em;color:var(--ink)}
 .give-card .btn{justify-self:start}
 #payNote{transition:color .3s}#payNote.flash{color:var(--accent-ink)}
+.give-form{display:grid;gap:.9rem;padding-top:.4rem;border-top:1px solid var(--line)}
+.give-form .s{margin:0}
+.give-pay{display:grid;gap:1rem;padding-top:.4rem;border-top:1px solid var(--line)}
+.give-qr{width:min(220px,70%);background:#FFFFFF;border-radius:10px;padding:.4rem;justify-self:start}
+.give-qr svg{display:block;width:100%;height:auto}
+.give-data{display:grid;gap:.55rem;margin:0}
+.give-data div{display:grid;grid-template-columns:8.5rem 1fr;gap:.6rem;align-items:baseline}
+.give-data dt{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.give-data dd{margin:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.give-data .copy{font:inherit;font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;background:none;border:1px solid var(--line);border-radius:6px;padding:.15rem .45rem;color:var(--ink);cursor:pointer;margin-left:.3rem}
+@media (max-width:480px){.give-data div{grid-template-columns:1fr;gap:.1rem}}
 .km-split{display:grid;gap:2rem}
 @media (min-width:900px){.km-split{grid-template-columns:1fr 1fr;align-items:center;gap:4rem}}
 .coins{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:420px}

@@ -10,7 +10,7 @@ SHOP_OPEN = False
 ROUTE_SVG = open(os.path.join(OUT,"assets","route.svg"), encoding="utf-8").read()
 
 CONTENT = {}
-for name in ["deloop","kalender","blog","partners","shop","route"]:
+for name in ["deloop","kalender","blog","partners","shop","route","steun"]:
     with open(os.path.join(OUT,"content",name+".json"), encoding="utf-8") as f:
         CONTENT[name] = json.load(f)
 with open(os.path.join(OUT,"assets","content.js"),"w",encoding="utf-8") as f:
@@ -281,8 +281,27 @@ PAGES["steun"] = ("steun", "Steun · Eigen Koers · Mazruns", hero(
     <input type="range" class="give-range" id="giveRange" min="0" max="100" step="0.1" value="13.4" aria-label="Kies je bedrag">
     <div class="range-ends"><span id="rangeMin">€ 12</span><span id="rangeMax">€ 6.000</span></div>
     <p class="give-split" id="giveSplit"></p>
-    <a class="btn fill accent" id="giveBtn" href="#">Steun</a>
+    <a class="btn fill accent" id="giveBtn" href="#giveForm">Steun</a>
     <p class="note" id="payNote" data-t="fund.note">De betaalpagina volgt binnenkort.</p>
+    <form class="form give-form" id="giveForm" hidden>
+      <p class="s" data-t="fund.form.p">Laat je naam en e-mailadres achter. Daarna krijg je de QR-code om te betalen.</p>
+      <label><span data-t="form.name">Naam</span><input id="g-name" name="name" autocomplete="name" maxlength="60" required></label>
+      <label><span data-t="form.email">E-mail</span><input id="g-email" name="email" type="email" autocomplete="email" required></label>
+      <p class="note" data-t="fund.form.privacy">We gebruiken je naam en e-mailadres alleen om je persoonlijk te bedanken.</p>
+      <div><button class="btn fill accent" type="submit" data-t="fund.form.btn">Toon de QR-code</button></div>
+    </form>
+    <div class="give-pay" id="givePay" hidden>
+      <p class="label" data-t="fund.pay">Scan met je bankapp</p>
+      <div class="give-qr" id="giveQr" role="img" aria-label="QR-code"></div>
+      <dl class="give-data">
+        <div><dt data-t="fund.pay.amt">Bedrag</dt><dd id="payAmt"></dd></div>
+        <div><dt data-t="fund.pay.to">Begunstigde</dt><dd id="payTo"></dd></div>
+        <div><dt data-t="fund.pay.iban">Rekeningnummer</dt><dd><span id="payIban"></span> <button type="button" class="copy" data-copy="payIban" data-t="fund.pay.copy">Kopieer</button></dd></div>
+        <div><dt data-t="fund.pay.msg">Mededeling</dt><dd><span id="payMsg"></span> <button type="button" class="copy" data-copy="payMsg" data-t="fund.pay.copy">Kopieer</button></dd></div>
+      </dl>
+      <p class="note" data-t="fund.pay.where">Je gift komt op de rekening van Eigen Koers. Daarvan storten we € 10 per kilometer door naar Casa Legal.</p>
+      <p class="note" data-t="fund.pay.thanks">Dank je wel. Zodra je gift binnen is, zie je ze in de meter.</p>
+    </div>
   </div>
 </div></section>
 <section class="band alt"><div class="wrap stack lg">
@@ -327,6 +346,7 @@ PAGES["steun"] = ("steun", "Steun · Eigen Koers · Mazruns", hero(
   <blockquote class="long" data-t="fund.quote">Ik geloof dat één persoon het verschil kan maken. Een advocaat veranderde mijn leven. Jouw bijdrage, hoe klein of groot ook, maakt een wezenlijk verschil voor mensen in een kwetsbare situatie.</blockquote>
   <cite data-t="story.cite">Maziar</cite>
 </div></section>
+<script src="assets/qrcode.js"></script>
 <section class="band alt"><div class="wrap stack lg">
   <p class="label" data-t="fund.faq">Vragen</p>
   <div>
