@@ -326,7 +326,9 @@ const PARTNERS = (C.partners.partners||[]).map(p=>({real:true,name:p.naam,role:p
 /* Steun. raised, iban en holder komen uit content/steun.json (via /admin). Zolang holder leeg is, toont de steunpagina geen QR-code.
    De QR-code is een Europese betaal-QR (EPC): bankapps vullen er rekening, naam, bedrag en mededeling mee in. */
 /* Formulieren. contactKey: de Web3Forms-sleutel voor team@mazruns.be (mag publiek). Leeg = formulier toont enkel een bevestiging. De nieuwsbrief loopt via functions/api/nieuwsbrief.js. */
-const FORMS = {contactKey:"4c6d2e00-7b05-4a22-baf3-506e36a8358f"};
+/* giftenLijst: adres van de Google Apps Script-webapp die elke opgevraagde QR-code als rij in de Google Sheet "Giften Eigen Koers" van Jolien zet.
+   Leeg = de gegevens gaan zoals vroeger als mail naar team@mazruns.be. lijstSleutel moet overeenkomen met SLEUTEL in het script. */
+const FORMS = {contactKey:"4c6d2e00-7b05-4a22-baf3-506e36a8358f", giftenLijst:"", lijstSleutel:"eigenkoers-2027"};
 const ST = C.steun||{}, ACC = ST.rekening||{};
 const FUND = {raised:+ST.opgehaald||0, goal:60000, perKm:12, toCause:10, toRun:2, maxKm:500,
   iban:String(ACC.iban||"").replace(/\s+/g,"").toUpperCase(), holder:String(ACC.naam||"").trim()};
@@ -585,7 +587,11 @@ function wireGive(){
     const btn = f.querySelector("button"); btn.disabled = true;
     /* Naam en e-mail zijn niet verplicht (anoniem geven kan). Is er iets ingevuld, dan gaan naam, e-mail en bedrag naar team@mazruns.be,
        om de schenker te bedanken. Lukt dat niet, dan krijgt de schenker toch de QR-code. */
-    if(FORMS.contactKey && (name || email)){
+    if(FORMS.giftenLijst){
+      /* Elke opgevraagde QR-code komt als rij in de lijst, ook zonder naam: zo kan Jolien bedragen vergelijken met de rekening */
+      try{ await fetch(FORMS.giftenLijst, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"},
+        body:JSON.stringify({sleutel:FORMS.lijstSleutel, naam:name, email, bedrag:FUND.amt, kilometer:FUND.km, mededeling:payMsg(name), nieuwsbrief:news, rekening:"KBC"})}); }catch(_){}
+    } else if(FORMS.contactKey && (name || email)){
       try{ await fetch("https://api.web3forms.com/submit", {method:"POST", headers:{"Content-Type":"application/json",Accept:"application/json"},
         body:JSON.stringify({access_key:FORMS.contactKey, subject:`mazruns.be: gift van ${eur(FUND.amt)}${name?` (${name})`:""}`, from_name:"mazruns.be",
           name:name||"(geen naam)", email:email||"(geen e-mail)", bedrag:eur(FUND.amt), kilometer:FUND.km, mededeling:payMsg(name), nieuwsbrief:news?"ja":"nee", botcheck:""})}); }catch(_){}
