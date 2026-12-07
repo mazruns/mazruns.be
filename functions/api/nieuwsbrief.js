@@ -53,9 +53,9 @@ export async function onRequestPost({ request, env }) {
       last_name: name.includes(" ") ? name.split(/\s+/).slice(1).join(" ") : undefined,
       segment_ids: [SEGMENT_ID],
       double_optin: true,
-      optin_ip: request.headers.get("CF-Connecting-IP") || undefined,
     }),
   });
-  if (!r.ok) return json(502, { ok: false, reason: "flodesk " + r.status });
+  // Bij een fout gaat de reden van Flodesk mee in het antwoord (zichtbaar in de netwerktab van de browser), om te kunnen zoeken.
+  if (!r.ok) return json(502, { ok: false, reason: "flodesk " + r.status, detail: (await r.text()).slice(0, 300) });
   return json(200, { ok: true });
 }
