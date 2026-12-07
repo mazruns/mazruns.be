@@ -1,0 +1,13 @@
+# Beveiligingsheaders voor Cloudflare Pages.
+# Content-Security-Policy: enkel scripts van de site zelf; verder alleen de diensten die de site echt gebruikt
+# (Google Fonts, YouTube-video's, Web3Forms, de giftenlijst in Google Apps Script).
+# Een nieuwe externe dienst toevoegen? Zet het adres er hieronder bij, anders blokkeert de browser hem.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://api.web3forms.com https://script.google.com https://script.googleusercontent.com https://cloudflareinsights.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+
+# Het beheerscherm laadt zelf code van GitHub en de login-helper: daar geen CSP.
+/admin/*
+  ! Content-Security-Policy

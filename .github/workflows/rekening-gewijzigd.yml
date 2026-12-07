@@ -1,0 +1,42 @@
+# Waarschuwing als het rekeningnummer of de naam van de rekeninghouder op de steunpagina verandert.
+# Een stille wijziging van het IBAN (bijvoorbeeld na een gekraakt account) valt zo meteen op:
+# er komt een issue, en Hans en Jolien krijgen daarvan een mail van GitHub.
+name: Rekening op steunpagina gewijzigd
+on:
+  push:
+    branches: [main]
+    paths: [content/steun.json, .github/workflows/rekening-gewijzigd.yml]
+permissions:
+  contents: read
+  issues: write
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - name: Vergelijk rekening voor en na
+        id: cmp
+        run: |
+          get() { git show "$1:content/steun.json" 2>/dev/null | jq -r '"\(.rekening.iban // "") | \(.rekening.naam // "")"' | tr -d ' ' ; }
+          old="$(get HEAD~1)"; new="$(get HEAD)"
+          echo "old=$(git show HEAD~1:content/steun.json 2>/dev/null | jq -r '"\(.rekening.iban // "") (\(.rekening.naam // ""))"')" >> "$GITHUB_OUTPUT"
+          echo "new=$(jq -r '"\(.rekening.iban // "") (\(.rekening.naam // ""))"' content/steun.json)" >> "$GITHUB_OUTPUT"
+          if [ "$old" != "$new" ] || git diff --name-only HEAD~1 HEAD | grep -q '^.github/workflows/rekening-gewijzigd.yml$'; then echo "changed=1" >> "$GITHUB_OUTPUT"; fi
+      - name: Maak een issue
+        if: steps.cmp.outputs.changed == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OLD: ${{ steps.cmp.outputs.old }}
+          NEW: ${{ steps.cmp.outputs.new }}
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" \
+            --title "Let op: rekening op de steunpagina gewijzigd" \
+            --assignee Jolienlesage --assignee Hansder1 \
+            --body "Het rekeningnummer of de naam op de steunpagina is veranderd (of deze controle zelf werd aangepast).
+
+          - Voorheen: \`$OLD\`
+          - Nu: \`$NEW\`
+          - Commit: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/commit/$GITHUB_SHA door @$GITHUB_ACTOR
+
+          Was dit jullie eigen wijziging? Dan mag dit issue dicht. Zo niet: zet de oude rekening meteen terug via /admin, verander de wachtwoorden van GitHub en kijk na wie er toegang heeft."
