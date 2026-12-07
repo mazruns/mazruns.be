@@ -328,7 +328,7 @@ const PARTNERS = (C.partners.partners||[]).map(p=>({real:true,name:p.naam,role:p
 /* Formulieren. contactKey: de Web3Forms-sleutel voor team@mazruns.be (mag publiek). Leeg = formulier toont enkel een bevestiging. De nieuwsbrief loopt via functions/api/nieuwsbrief.js. */
 /* giftenLijst: adres van de Google Apps Script-webapp die elke opgevraagde QR-code als rij in de Google Sheet "Giften Eigen Koers" van Jolien zet.
    Leeg = de gegevens gaan zoals vroeger als mail naar team@mazruns.be. lijstSleutel moet overeenkomen met SLEUTEL in het script. */
-const FORMS = {contactKey:"4c6d2e00-7b05-4a22-baf3-506e36a8358f", giftenLijst:"", lijstSleutel:"eigenkoers-2027"};
+const FORMS = {contactKey:"4c6d2e00-7b05-4a22-baf3-506e36a8358f", giftenLijst:"https://script.google.com/macros/s/AKfycbwDYJjYbuHfPe2aFAoudG7P1jyJFoylaohQbZrCqVr5Ktadn0MhuFXFQvzHgITXXdvz/exec", lijstSleutel:"eigenkoers-2027"};
 const ST = C.steun||{}, ACC = ST.rekening||{};
 const FUND = {raised:+ST.opgehaald||0, goal:60000, perKm:12, toCause:10, toRun:2, maxKm:500,
   iban:String(ACC.iban||"").replace(/\s+/g,"").toUpperCase(), holder:String(ACC.naam||"").trim()};
