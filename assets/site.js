@@ -76,7 +76,7 @@ nl:{
 "home.intro":"Als wij onze koffer pakken, gaan we op reis. Maziar pakte zijn koffer en er was geen weg terug. Drieëntwintig jaar later keert hij terug naar Iran. Al lopend, en deze keer op zijn eigen voorwaarden.",
  "home.read":"Lees het verhaal","home.run":"Over de tocht","home.support":"Steun een kilometer","home.stories":"Verhalen onderweg","home.stories.p":"Onderweg zoekt Maziar mensen op die hun thuis verloren. Niet de cijfers, de mensen.",
  "home.when":"Wanneer","home.all":"Alle data","home.allposts":"Alle berichten","home.partner":"Loop mee als partner",
- "news.title":"Loop mee in je mailbox","news.p":"Af en toe een mail van onderweg. Meer niet.","news.btn":"Inschrijven","news.ok":"Bijna klaar. Bevestig je inschrijving via de mail die je net kreeg.","news.wait":"Dank. Je staat op de lijst zodra de nieuwsbrief gekoppeld is.","news.err":"Dat lukte niet. Probeer het later opnieuw.","news.ph":"je@mail.be",
+ "news.title":"Loop mee in je mailbox","news.p":"Af en toe een mail van onderweg. Meer niet.","news.btn":"Inschrijven","news.ok.active":"Je bent ingeschreven. De volgende nieuwsbrief van Eigen Koers komt in je mailbox.","news.ok":"Bijna klaar. Bevestig je inschrijving via de mail die je net kreeg.","news.wait":"Dank. Je staat op de lijst zodra de nieuwsbrief gekoppeld is.","news.err":"Dat lukte niet. Probeer het later opnieuw.","news.ph":"je@mail.be",
  "story.read.run":"Over de tocht","run.read.support":"Steun de tocht","cal.read.contact":"Heb je een bed onderweg?","fund.choose":"Kies","fund.soon":"binnenkort","shop.soon.long":"Binnenkort beschikbaar","partners.contact":"Neem contact op",
  "story.title.a":"Ooit moest hij vluchten.","story.title.b":"Nu loopt hij terug.","run.route.h":"Meer dan 5.000 kilometer, elf landen",
 "hero.sub":"Elke dag een marathon, van België naar Iran",
@@ -193,7 +193,7 @@ en:{
 "home.intro":"When we pack a suitcase, we go on a trip. Maziar packed his suitcase and there was no way back. Twenty-three years later he returns to Iran. Running, and this time on his own terms.",
  "home.read":"Read the story","home.run":"About the journey","home.support":"Support a kilometre","home.stories":"Stories on the road","home.stories.p":"Along the way Maziar seeks out people who lost their home. Not the numbers, the people.",
  "home.when":"When","home.all":"All dates","home.allposts":"All posts","home.partner":"Join as a partner",
- "news.title":"Follow along by email","news.p":"An email from the road now and then. Nothing more.","news.btn":"Subscribe","news.ok":"Almost done. Please confirm your subscription through the email we just sent you.","news.wait":"Thanks. You are on the list once the newsletter is connected.","news.err":"That did not work. Please try again later.","news.ph":"you@mail.com",
+ "news.title":"Follow along by email","news.p":"An email from the road now and then. Nothing more.","news.btn":"Subscribe","news.ok.active":"You are subscribed. The next Eigen Koers newsletter will arrive in your inbox.","news.ok":"Almost done. Please confirm your subscription through the email we just sent you.","news.wait":"Thanks. You are on the list once the newsletter is connected.","news.err":"That did not work. Please try again later.","news.ph":"you@mail.com",
  "story.read.run":"About the journey","run.read.support":"Support the run","cal.read.contact":"Do you have a bed on the route?","fund.choose":"Choose this amount","fund.soon":"soon","shop.soon.long":"Available soon","partners.contact":"Get in touch",
  "story.title.a":"Once he had to flee.","story.title.b":"Now he runs back.","run.route.h":"More than 5,000 kilometres, eleven countries",
 "hero.sub":"A marathon every day, from Belgium to Iran",
@@ -625,7 +625,7 @@ function wireForms(){
     try{
       const r = await fetch("/api/nieuwsbrief", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({email:$("newsMail").value})});
       if(r.status === 503){ say("newsToast","news.wait"); n.reset(); }
-      else if(r.ok){ say("newsToast","news.ok"); n.reset(); }
+      else if(r.ok){ let st=""; try{ st=(await r.json()).status||""; }catch(_){} say("newsToast", st==="active" ? "news.ok.active" : "news.ok"); n.reset(); }
       else throw 0;
     }catch(_){ say("newsToast","news.err"); }
     btn.disabled = false;

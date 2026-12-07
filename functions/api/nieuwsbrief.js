@@ -57,5 +57,8 @@ export async function onRequestPost({ request, env }) {
   });
   // Bij een fout gaat de reden van Flodesk mee in het antwoord (zichtbaar in de netwerktab van de browser), om te kunnen zoeken.
   if (!r.ok) return json(502, { ok: false, reason: "flodesk " + r.status, detail: (await r.text()).slice(0, 300) });
-  return json(200, { ok: true });
+  // Flodesk geeft de status terug: "active" = stond al bevestigd op de lijst (bv. via Holistic House),
+  // dan komt er geen bevestigingsmail en is de inschrijving meteen in orde.
+  let status = ""; try { status = String((await r.json()).status || ""); } catch (_) {}
+  return json(200, { ok: true, status });
 }
