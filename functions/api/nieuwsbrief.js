@@ -7,8 +7,17 @@
 const json = (status, data) =>
   new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json" } });
 
+// Zoekt een instelling op naam, los van hoofdletters, spaties, streepjes en underscores
+// (in Cloudflare staan ze bijvoorbeeld als "flodeskapikey"). Waarden zonder spaties eromheen.
+const setting = (env, name) => {
+  const norm = k => String(k).toLowerCase().replace(/[\s_-]+/g, "");
+  const key = Object.keys(env || {}).find(k => norm(k) === norm(name));
+  return key && typeof env[key] === "string" ? env[key].trim() : "";
+};
+
 export async function onRequestPost({ request, env }) {
-  if (!env.FLODESK_API_KEY || !env.FLODESK_SEGMENT_ID) return json(503, { ok: false, reason: "niet gekoppeld" });
+  const API_KEY = setting(env, "FLODESK_API_KEY"), SEGMENT_ID = setting(env, "FLODESK_SEGMENT_ID");
+  if (!API_KEY || !SEGMENT_ID) return json(503, { ok: false, reason: "niet gekoppeld" });
 
   let email = "", name = "";
   try { const b = await request.json(); email = String(b.email || "").trim().toLowerCase(); name = String(b.name || "").trim().slice(0, 60); } catch (_) {}
@@ -17,7 +26,7 @@ export async function onRequestPost({ request, env }) {
   const r = await fetch("https://api.flodesk.com/v1/subscribers", {
     method: "POST",
     headers: {
-      "Authorization": "Basic " + btoa(env.FLODESK_API_KEY + ":"),
+      "Authorization": "Basic " + btoa(API_KEY + ":"),
       "Content-Type": "application/json",
       "User-Agent": "mazruns.be",
     },
@@ -25,7 +34,7 @@ export async function onRequestPost({ request, env }) {
       email,
       first_name: name ? name.split(/\s+/)[0] : undefined,
       last_name: name.includes(" ") ? name.split(/\s+/).slice(1).join(" ") : undefined,
-      segment_ids: [env.FLODESK_SEGMENT_ID],
+      segment_ids: [SEGMENT_ID],
       double_optin: true,
       optin_ip: request.headers.get("CF-Connecting-IP") || undefined,
     }),
