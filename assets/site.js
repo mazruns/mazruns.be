@@ -122,7 +122,7 @@ nl:{
  "fund.range":"Kies je bedrag",
  "fund.your":"Jouw bijdrage",
  "fund.km.done":"{n} van de {t} kilometer gesteund",
- "fund.raised":"ingezameld",
+ "fund.raised":"ingezameld","fund.pend":"{a} toegezegd, nog niet ontvangen",
  "fund.meter.h":"Elke kilometer telt.",
  "fund.meter":"Samen naar € 60.000",
  "fund.split.b.t":"€ 50.000 in totaal",
@@ -239,7 +239,7 @@ en:{
  "fund.range":"Choose your amount",
  "fund.your":"Your contribution",
  "fund.km.done":"{n} of {t} kilometres supported",
- "fund.raised":"raised",
+ "fund.raised":"raised","fund.pend":"{a} pledged, not yet received",
  "fund.meter.h":"Every kilometre counts.",
  "fund.meter":"Together towards €60,000",
  "fund.split.b.t":"€50,000 in total",
@@ -330,7 +330,8 @@ const PARTNERS = (C.partners.partners||[]).map(p=>({real:true,name:p.naam,role:p
    Leeg = de gegevens gaan zoals vroeger als mail naar team@mazruns.be. lijstSleutel moet overeenkomen met SLEUTEL in het script. */
 const FORMS = {contactKey:"4c6d2e00-7b05-4a22-baf3-506e36a8358f", giftenLijst:"https://script.google.com/macros/s/AKfycbwDYJjYbuHfPe2aFAoudG7P1jyJFoylaohQbZrCqVr5Ktadn0MhuFXFQvzHgITXXdvz/exec", lijstSleutel:"eigenkoers-2027"};
 const ST = C.steun||{}, ACC = ST.rekening||{};
-const FUND = {raised:+ST.opgehaald||0, goal:60000, perKm:12, toCause:10, toRun:2, maxKm:500,
+/* raised = extra bedrag uit /admin + wat in de giftenlijst als Ontvangen aangevinkt is; pending = gemeld in de lijst, nog niet aangevinkt (gearceerd in de meter) */
+const FUND = {extra:+ST.opgehaald||0, raised:+ST.opgehaald||0, pending:0, goal:60000, perKm:12, toCause:10, toRun:2, maxKm:500,
   iban:String(ACC.iban||"").replace(/\s+/g,"").toUpperCase(), holder:String(ACC.naam||"").trim()};
 const IMG = "assets/img/";
 const LIFE = [
@@ -524,10 +525,13 @@ function renderPartners(){
 function renderFund(){
   const bar = $("meterBar"); if(!bar) return;
   /* ?demo in het adres toont een voorbeeldbedrag, enkel om het ontwerp te bekijken */
-  const raised = /[?&]demo\b/.test(location.search) ? 18400 : FUND.raised;
+  const demo = /[?&]demo\b/.test(location.search);
+  const raised = demo ? 18400 : FUND.raised, pending = demo ? 2400 : (FUND.pending||0);
   const nf = n => new Intl.NumberFormat(lang==="nl"?"nl-BE":"en-IE").format(n);
   const pct = Math.min(100, raised/FUND.goal*100);
-  requestAnimationFrame(()=>{ bar.style.width = pct+"%"; });
+  const pendPct = Math.min(100-pct, pending/FUND.goal*100);
+  requestAnimationFrame(()=>{ bar.style.width = pct+"%"; const pe=$("meterPend"); pe.style.left = pct+"%"; pe.style.width = pendPct+"%"; });
+  const pn = $("pendNote"); pn.hidden = !(pending>0); pn.textContent = t("fund.pend").replace("{a}", eur(pending));
   $("raised").textContent = eur(raised);
   $("goal").textContent = t("fund.goal");
   $("kmDone").textContent = t("fund.km.done").replace("{n}", nf(Math.floor(raised/FUND.perKm))).replace("{t}", nf(Math.round(FUND.goal/FUND.perKm)));
@@ -541,9 +545,9 @@ function renderFund(){
     $("giveSplit").textContent = t("fund.give.split").replace("{a}", eur(km*FUND.toCause)).replace("{b}", eur(km*FUND.toRun));
     r.style.setProperty("--fill", v+"%");
     r.setAttribute("aria-valuetext", eur(amt));
-    const add = Math.min(100-pct, amt/FUND.goal*100);
-    const ad = $("meterAdd"); ad.style.left = pct+"%"; ad.style.width = `max(8px, ${add}%)`;
-    const tag = $("meterTag"); tag.textContent = "+ "+eur(amt); tag.style.left = Math.min(94, Math.max(6, pct+add))+"%";
+    const base = pct+pendPct, add = Math.min(100-base, amt/FUND.goal*100);
+    const ad = $("meterAdd"); ad.style.left = base+"%"; ad.style.width = `max(8px, ${add}%)`;
+    const tag = $("meterTag"); tag.textContent = "+ "+eur(amt); tag.style.left = Math.min(94, Math.max(6, base+add))+"%";
     const btn = $("giveBtn"); btn.textContent = t("fund.give.btn").replace("{a}", eur(amt));
     FUND.amt = amt; FUND.km = km;
     $("givePay").hidden = true;
@@ -602,6 +606,13 @@ function wireGive(){
     try{ await navigator.clipboard.writeText($(b.dataset.copy).textContent); b.textContent = t("fund.pay.copied"); setTimeout(()=>b.textContent=t("fund.pay.copy"),1500); }catch(_){}
   }));
 }
+/* Totalen uit de Google Sheet ophalen (enkel twee bedragen) en de meter opnieuw tekenen */
+function loadFundTotals(){
+  if(!FORMS.giftenLijst || !$("meterBar") || /[?&]demo\b/.test(location.search)) return;
+  fetch(FORMS.giftenLijst+"?totaal=1").then(r=>r.json()).then(j=>{
+    FUND.raised = FUND.extra + (+j.ontvangen||0); FUND.pending = +j.gemeld||0; renderFund();
+  }).catch(()=>{});
+}
 function renderShop(){
   const c = $("products"); if(!c) return; c.innerHTML="";
   PRODUCTS.forEach((p,i) => c.append(el(`<div class="tile">${p.img?`<div class="photo square"><img src="${esc(p.img)}" alt="${esc(L(p.name))}" loading="lazy"></div>`:photo(PIMG[i%PIMG.length],"square",L(p.name))}<h3>${esc(L(p.name))}</h3><div class="price-tag">${p.price!=null?eur(p.price):esc(t("shop.soon"))}</div><span class="link muted">${esc(t("shop.soon.long"))}</span></div>`)));
@@ -644,7 +655,7 @@ function wireCalendar(){
 }
 function renderAll(){ renderTimeline(); renderPrep(); renderFaq(); renderRun(); renderLife(); renderCalendar(); renderNextEvent(); renderBlog(); renderPartners(); renderFund(); renderShop(); renderStatic(); }
 
-renderChrome(); wireForms(); wireCalendar(); wireBlog(); renderAll();
+renderChrome(); wireForms(); wireCalendar(); wireBlog(); renderAll(); loadFundTotals();
 
 /* every page opens at the top; the viewer otherwise restores the previous page's scroll position */
 try{ if("scrollRestoration" in history) history.scrollRestoration = "manual"; }catch(e){}

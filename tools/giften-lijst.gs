@@ -1,4 +1,5 @@
-// Giften Eigen Koers: mazruns.be zet hier elke opgevraagde QR-code als nieuwe rij.
+// Giften Eigen Koers: mazruns.be zet hier elke opgevraagde QR-code als nieuwe rij,
+// en leest de totalen voor de meter op de steunpagina.
 // De kolom "Ontvangen" vink je zelf aan zodra je de betaling op de rekening ziet.
 
 const SLEUTEL = "eigenkoers-2027";   // moet overeenkomen met de site
@@ -30,4 +31,18 @@ function doPost(e) {
   blad.getRange(rij, 4).setNumberFormat("€ #,##0");
   blad.getRange(rij, 9).insertCheckboxes();
   return ContentService.createTextOutput("ok");
+}
+
+// Totalen voor de meter: enkel twee bedragen, nooit namen of e-mailadressen.
+function doGet() {
+  const blad = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  let ontvangen = 0, gemeld = 0;
+  if (blad.getLastRow() > 1) {
+    blad.getRange(2, 4, blad.getLastRow() - 1, 6).getValues().forEach(r => {
+      const bedrag = Number(r[0]) || 0;
+      if (r[5] === true) ontvangen += bedrag; else gemeld += bedrag;
+    });
+  }
+  return ContentService.createTextOutput(JSON.stringify({ ontvangen, gemeld }))
+    .setMimeType(ContentService.MimeType.JSON);
 }
