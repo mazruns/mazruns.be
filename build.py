@@ -284,9 +284,9 @@ PAGES["steun"] = ("steun", "Steun · Eigen Koers · Mazruns", hero(
     <a class="btn fill accent" id="giveBtn" href="#giveForm">Steun</a>
     <p class="note" id="payNote" data-t="fund.note">De betaalpagina volgt binnenkort.</p>
     <form class="form give-form" id="giveForm" hidden>
-      <p class="s" data-t="fund.form.p">Laat je naam en e-mailadres achter. Daarna krijg je de QR-code om te betalen.</p>
-      <label><span data-t="form.name">Naam</span><input id="g-name" name="name" autocomplete="name" maxlength="60" required></label>
-      <label><span data-t="form.email">E-mail</span><input id="g-email" name="email" type="email" autocomplete="email" required></label>
+      <p class="s" data-t="fund.form.p">Wil je dat we je persoonlijk bedanken? Laat dan je naam en e-mailadres achter. Dat is niet verplicht: je kan ook anoniem geven.</p>
+      <label><span data-t="form.name">Naam</span><input id="g-name" name="name" autocomplete="name" maxlength="60"></label>
+      <label><span data-t="form.email">E-mail</span><input id="g-email" name="email" type="email" autocomplete="email"></label>
       <p class="note" data-t="fund.form.privacy">We gebruiken je naam en e-mailadres alleen om je persoonlijk te bedanken.</p>
       <div><button class="btn fill accent" type="submit" data-t="fund.form.btn">Toon de QR-code</button></div>
     </form>
