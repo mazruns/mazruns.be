@@ -6,7 +6,7 @@ Lees dit volledig voor je iets aan deze site verandert. De afspraken hieronder k
 
 Website van Maziar Toghraie. Hij vluchtte ooit uit Iran en loopt vanaf 1 maart 2027 (voorlopige datum) van Leuven naar Iran, vier tot zes maanden, elke dag een marathon.
 
-- Beheer: Jolien (dagelijkse opvolging) en Hans De Reydt (overzicht, keurt grotere wijzigingen goed). Maziar beheert zelf niets.
+- Beheer: Jolien beslist over de site en zet zelf alles live (met haar Claude). Hans De Reydt leest mee en helpt bij technische vragen, maar hoeft niets goed te keuren. Maziar beheert zelf niets.
 - Mailadres van het team: team@mazruns.be
 - Instagram: @maz.runs
 
@@ -95,7 +95,14 @@ Communicatiestrategie (afspraak met Jolien, 24 november 2026). Elk kanaal heeft 
 ## Werkwijze
 
 - Kleine wijzigingen (een kalenderitem, een tekstcorrectie) mogen rechtstreeks op `main`. Wat via `/admin` wordt opgeslagen, komt ook rechtstreeks op `main`.
-- Grotere wijzigingen (nieuwe pagina, andere opbouw, nieuwe foto's) op een aparte tak met een pull request. Cloudflare maakt automatisch een voorbeeldlink; Hans keurt goed voor het live gaat.
+- Grotere wijzigingen (nieuwe pagina, andere opbouw, nieuwe foto's) op een aparte tak met een pull request, zodat Cloudflare een voorbeeldlink maakt die Jolien kan bekijken.
+- **Claude test en zet zelf live.** Wacht niet op goedkeuring van Hans. Zodra Jolien de voorbeeldlink goed vindt (of zegt dat het mag), doet Claude de technische controle en voegt de pull request samen:
+  1. Geen conflicten met `main`. Conflicten in gegenereerde bestanden (`*.html`, `assets/content.js`, `sitemap.xml`) los je op door `main` in de tak samen te voegen en `python3 build.py` te draaien. Conflicten in `site.js`, `build.py`, `site.css` of `content/*.json` los je met de hand op, zodat de wijzigingen van beide kanten blijven.
+  2. `python3 build.py` geeft geen fouten en verandert niets meer aan de gecommitte html.
+  3. Elke pagina geopend op 1280 px en 400 px breed, in het Nederlands en het Engels (bijvoorbeeld met Playwright): geen fouten in de console, geen horizontaal scrollen, geen lege teksten, foto's en kaders in orde.
+  4. De vaste afspraken hierboven gerespecteerd, ook de veiligheidsafspraken.
+  5. Alles in orde: samenvoegen (`gh pr merge`), daarna nakijken dat de live site op mazruns.be de wijziging toont. Iets niet in orde: eerst oplossen op de tak, en Jolien in gewone taal uitleggen wat er mis was.
+- Hans hoeft niets goed te keuren. Vraag hem enkel bij een technisch probleem dat Claude en Jolien samen niet opgelost krijgen.
 - **Eén tak per pull request.** Kijk voor je verder werkt op een bestaande tak eerst of de pull request nog open is (`gh pr view`, of op GitHub). Is hij al samengevoegd of gesloten, begin dan een nieuwe tak vanaf de laatste `main` en open een nieuwe pull request. Commits op een tak waarvan de pull request al dicht is, komen nooit live.
 - Leg in elke commit in gewone taal uit wat er veranderde.
 
