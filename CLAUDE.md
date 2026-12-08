@@ -118,6 +118,10 @@ Communicatiestrategie (afspraak met Jolien, 24 november 2026). Elk kanaal heeft 
 - Perskit: nog niet beschikbaar.
 - De laatste blogberichten staan niet op de homepagina tot de blog start (`BLOG_ON_HOME = False` in `build.py`).
 
+## Bezoekersteller
+
+Cloudflare Web Analytics, zonder cookies of persoonsgegevens. Het telscript staat op de eigen site (`assets/teller.js`, een ongewijzigde kopie van Cloudflare's `beacon.min.js`) en wordt geladen door `teller()` in `site.js`, enkel op mazruns.be. De metingen gaan naar `/cdn-cgi/rum` op mazruns.be. Reden: adblockers blokkeren `static.cloudflareinsights.com`, waardoor bijna geen bezoek geteld werd (8 december 2026). De automatische teller van Cloudflare (Web Analytics > mazruns.be > Manage site) staat uit; staat hij toch aan, dan laadt `teller()` niets, om dubbel tellen te vermijden. De cijfers staan in Cloudflare onder Web Analytics. De verkeerscijfers onder het domein (Analytics) tellen ook robots en scanners mee en liggen dus veel hoger.
+
 ## Lancering
 
 Gelanceerd op 4 november 2026: `LAUNCHED = True` in `build.py`. Zoekmachines mogen de site tonen; `build.py` maakt ook `robots.txt` (met `/admin/` uitgesloten) en `sitemap.xml`. Zet `LAUNCHED` op `False` om de site tijdelijk weer uit de zoekresultaten te halen.

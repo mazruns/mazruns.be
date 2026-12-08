@@ -660,7 +660,8 @@ renderChrome(); wireForms(); wireCalendar(); wireBlog(); renderAll(); loadFundTo
 /* every page opens at the top; the viewer otherwise restores the previous page's scroll position */
 try{ if("scrollRestoration" in history) history.scrollRestoration = "manual"; }catch(e){}
 // Bezoekersteller (Cloudflare Web Analytics) vanaf de eigen site, zodat adblockers hem minder vaak tegenhouden.
-// Het telscript staat in assets/teller.js, de meting gaat via /api/teller naar Cloudflare (functions/api/teller.js).
+// Het telscript staat in assets/teller.js (kopie van Cloudflare, ongewijzigd); de meting gaat zoals bij Cloudflare zelf naar /cdn-cgi/rum op mazruns.be
+// (dat doet het telscript omdat "version" in de instellingen staat; zonder "version" stuurt het naar cloudflareinsights.com).
 // Staat de automatische teller van Cloudflare nog aan, dan laden we deze niet: anders telt elk bezoek dubbel.
 (function teller(){
   if (!/(^|\.)mazruns\.be$/.test(location.hostname)) return;   // niet op voorbeeldlinks of lokaal
@@ -668,7 +669,7 @@ try{ if("scrollRestoration" in history) history.scrollRestoration = "manual"; }c
     if (document.querySelector('script[src*="cloudflareinsights.com"]')) return;
     const s = document.createElement("script");
     s.src = "assets/teller.js"; s.defer = true;
-    s.setAttribute("data-cf-beacon", JSON.stringify({ token: "70f70f1592a84139a82bba0373883a2f", send: { to: "/api/teller" } }));
+    s.setAttribute("data-cf-beacon", JSON.stringify({ version: "2024.11.0", token: "70f70f1592a84139a82bba0373883a2f", r: 1, spa: 2 }));
     document.body.appendChild(s);
   };
   if (document.readyState === "complete") start(); else window.addEventListener("load", start, { once: true });
