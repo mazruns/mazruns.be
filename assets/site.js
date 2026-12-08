@@ -659,6 +659,20 @@ renderChrome(); wireForms(); wireCalendar(); wireBlog(); renderAll(); loadFundTo
 
 /* every page opens at the top; the viewer otherwise restores the previous page's scroll position */
 try{ if("scrollRestoration" in history) history.scrollRestoration = "manual"; }catch(e){}
+// Bezoekersteller (Cloudflare Web Analytics) vanaf de eigen site, zodat adblockers hem minder vaak tegenhouden.
+// Het telscript staat in assets/teller.js, de meting gaat via /api/teller naar Cloudflare (functions/api/teller.js).
+// Staat de automatische teller van Cloudflare nog aan, dan laden we deze niet: anders telt elk bezoek dubbel.
+(function teller(){
+  if (!/(^|\.)mazruns\.be$/.test(location.hostname)) return;   // niet op voorbeeldlinks of lokaal
+  const start = () => {
+    if (document.querySelector('script[src*="cloudflareinsights.com"]')) return;
+    const s = document.createElement("script");
+    s.src = "assets/teller.js"; s.defer = true;
+    s.setAttribute("data-cf-beacon", JSON.stringify({ token: "70f70f1592a84139a82bba0373883a2f", send: { to: "/api/teller" } }));
+    document.body.appendChild(s);
+  };
+  if (document.readyState === "complete") start(); else window.addEventListener("load", start, { once: true });
+})();
 (function toTop(){
   const hash = location.hash && /^#[\w.~-]+$/.test(location.hash) ? location.hash : "";
   const target = hash ? document.querySelector(hash) : null;
