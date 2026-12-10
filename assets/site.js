@@ -669,7 +669,7 @@ try{ if("scrollRestoration" in history) history.scrollRestoration = "manual"; }c
     if (document.querySelector('script[src*="cloudflareinsights.com"]')) return;
     const s = document.createElement("script");
     s.src = "assets/teller.js"; s.defer = true;
-    s.setAttribute("data-cf-beacon", JSON.stringify({ version: "2024.11.0", token: "70f70f1592a84139a82bba0373883a2f", r: 1, spa: 2 }));
+    s.setAttribute("data-cf-beacon", JSON.stringify({ token: "70f70f1592a84139a82bba0373883a2f", spa: 2 }));
     document.body.appendChild(s);
   };
   if (document.readyState === "complete") start(); else window.addEventListener("load", start, { once: true });
