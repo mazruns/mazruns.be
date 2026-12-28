@@ -521,7 +521,8 @@ function renderPartners(){
     m.hidden = !h.naam;
     if(h.naam){
       if(h.url) m.href = h.url;
-      m.innerHTML = `<span>${esc(t("partners.main"))}</span>` + (h.logo ? `<img src="${esc(h.logo)}" alt="${esc(h.naam)}">` : `<strong>${esc(h.naam)}</strong>`);
+      m.innerHTML = `<span>${esc(t("partners.main"))}</span><div class="ms-logos">` + (h.logo ? `<img src="${esc(h.logo)}" alt="${esc(h.naam)}">` : `<strong>${esc(h.naam)}</strong>`)
+        + (h.logo2 ? `<img class="second" src="${esc(h.logo2)}" alt="${esc(h.logo2_naam||"")}">` : "") + `</div>`;
     }
   }
   const c = $("logos"); if(!c) return; c.innerHTML="";

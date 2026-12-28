@@ -197,6 +197,8 @@ collections:
               - { name: naam, label: Naam, widget: string, required: false }
               - { name: url, label: Website, widget: string, required: false }
               - { name: logo, label: Logo (liefst png of svg met doorzichtige achtergrond), widget: image, required: false, choose_url: false }
+              - { name: logo2, label: Tweede logo (bv. Project Transcend), widget: image, required: false, choose_url: false }
+              - { name: logo2_naam, label: Naam bij het tweede logo, widget: string, required: false }
           - name: partners
             label: Partners
             label_singular: Partner
