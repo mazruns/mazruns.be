@@ -54,7 +54,7 @@ nl:{
  "cal.prev":"Vorige maand","cal.next":"Volgende maand",
  "blog.crumb":"Blog","blog.title":"Volg de tocht","blog.lede":"Verhalen en video's van Eigen Koers, van de voorbereiding tot de tocht zelf.","blog.sub":"Abonneer op YouTube","blog.f.all":"Alles","blog.f.text":"Verhalen","blog.f.video":"Video's","blog.empty":"Het eerste bericht komt binnenkort.","blog.back":"Alle berichten","blog.read":"Lees verder","blog.watch":"Bekijk de video","blog.pill.text":"Verhaal","blog.pill.video":"Video","blog.notfound":"Dit bericht bestaat niet (meer).","blog.yt":"Bekijk op YouTube",
  "partners.crumb":"Partners","partners.title":"Wie loopt mee","partners.lede":"Schoenen, kledij, voeding, verzekering, kilometers. Elke partner krijgt hier een plek, en een plek in de vlog van onderweg.",
- "partners.cta":"Word partner","partners.slot":"Jouw logo hier","partners.how":"Hoe je kunt meelopen",
+ "partners.cta":"Word partner","partners.main":"Hoofdsponsor","partners.slot":"Jouw logo hier","partners.how":"Hoe je kunt meelopen",
  "ptier.1":"Hoofdpartner","ptier.1.p":"Eén partner die de hele tocht draagt. Naam op alle communicatie, eigen verhaal in de vlog.",
  "ptier.2":"Etappepartner","ptier.2.p":"Een week van de tocht op jouw naam. Vermelding in de kalender en in de video's van die etappe.",
  "ptier.3":"In natura","ptier.3.p":"Schoenen, kledij, voeding, verzekering. Alles wat de tocht lichter maakt.",
@@ -171,7 +171,7 @@ en:{
  "cal.prev":"Previous month","cal.next":"Next month",
  "blog.crumb":"Blog","blog.title":"Follow the run","blog.lede":"Stories and videos from Eigen Koers, from the preparation to the run itself.","blog.sub":"Subscribe on YouTube","blog.f.all":"All","blog.f.text":"Stories","blog.f.video":"Videos","blog.empty":"The first post is coming soon.","blog.back":"All posts","blog.read":"Read more","blog.watch":"Watch the video","blog.pill.text":"Story","blog.pill.video":"Video","blog.notfound":"This post no longer exists.","blog.yt":"Watch on YouTube",
  "partners.crumb":"Partners","partners.title":"Who's running with him","partners.lede":"Shoes, clothing, food, insurance, kilometres. Every partner gets a place here, and a place in the vlog from the road.",
- "partners.cta":"Become a partner","partners.slot":"Your logo here","partners.how":"How to join",
+ "partners.cta":"Become a partner","partners.main":"Main sponsor","partners.slot":"Your logo here","partners.how":"How to join",
  "ptier.1":"Main partner","ptier.1.p":"One partner carrying the whole run. Your name on everything we publish, and your own story in the vlog.",
  "ptier.2":"Stage partner","ptier.2.p":"One week of the run in your name. Credited in the calendar and in that stage's videos.",
  "ptier.3":"In kind","ptier.3.p":"Shoes, clothing, food, insurance. Anything that makes the run lighter.",
@@ -516,6 +516,14 @@ function wireBlog(){
   f.addEventListener("click", e => { const b=e.target.closest("button[data-f]"); if(!b) return; blogFilter=b.dataset.f; renderBlog(); });
 }
 function renderPartners(){
+  const m = $("mainSponsor"), h = C.partners.hoofdsponsor || {};
+  if(m){
+    m.hidden = !h.naam;
+    if(h.naam){
+      if(h.url) m.href = h.url;
+      m.innerHTML = `<span>${esc(t("partners.main"))}</span>` + (h.logo ? `<img src="${esc(h.logo)}" alt="${esc(h.naam)}">` : `<strong>${esc(h.naam)}</strong>`);
+    }
+  }
   const c = $("logos"); if(!c) return; c.innerHTML="";
   const list = c.dataset.limit ? PARTNERS.slice(0, +c.dataset.limit) : PARTNERS;
   list.forEach(p => c.append(p.slot

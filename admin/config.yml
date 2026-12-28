@@ -189,6 +189,14 @@ collections:
               - { name: en, label: Engels, widget: text }
               - { name: fa, label: Farsi, widget: text, required: false }
           - { name: lege_plekken, label: Aantal lege plekken ("jouw logo hier"), widget: number, value_type: int, min: 0, max: 12, default: 5 }
+          - name: hoofdsponsor
+            label: Hoofdsponsor (staat groot boven de partners; leeg = niet getoond)
+            widget: object
+            required: false
+            fields:
+              - { name: naam, label: Naam, widget: string, required: false }
+              - { name: url, label: Website, widget: string, required: false }
+              - { name: logo, label: Logo (liefst png of svg met doorzichtige achtergrond), widget: image, required: false, choose_url: false }
           - name: partners
             label: Partners
             label_singular: Partner

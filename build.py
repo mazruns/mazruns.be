@@ -132,6 +132,7 @@ PAGES["index"] = ("home", "Eigen Koers · Mazruns", hero(
 {BLOG_HOME if BLOG_ON_HOME else ""}
 <section class="band"><div class="wrap stack lg">
   <div class="head"><div class="stack"><p class="label" data-t="home.partners">Zij lopen mee</p><h2>Partners</h2></div><a class="link" href="partners.html" data-t="home.partner">Loop mee als partner</a></div>
+  <a class="mainsponsor" id="mainSponsor" target="_blank" rel="noopener" hidden></a>
   <div class="logos" id="logos"></div>
 </div></section>
 {NEWS}
@@ -249,6 +250,7 @@ PAGES["partners"] = ("partners", "Partners · Mazruns", hero(
   "partners.lede","Schoenen, kledij, voeding, verzekering, kilometers. Elke partner krijgt hier een plek, en een plek in de vlog van onderweg.",
   '<a class="btn fill" href="contact.html" data-t="partners.cta">Word partner</a>',short=True) + '''
 <section class="band"><div class="wrap stack lg">
+  <a class="mainsponsor" id="mainSponsor" target="_blank" rel="noopener" hidden></a>
   <div class="logos" id="logos"></div>
 </div></section>
 <section class="band alt"><div class="wrap stack lg">
