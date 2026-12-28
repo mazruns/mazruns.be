@@ -314,6 +314,10 @@ html[dir="rtl"] .photo .credit{inset:auto auto 8px 10px}
 .logos{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}
 @media (min-width:640px){.logos{grid-template-columns:repeat(3,1fr)}}
 @media (min-width:960px){.logos{grid-template-columns:repeat(6,1fr)}}
+/* drie vakjes of minder: brede vakjes die de hele rij vullen */
+@media (max-width:639px){.logos.few .logo:first-child:nth-last-child(odd){grid-column:1/-1;aspect-ratio:3/1}}
+@media (min-width:640px){.logos.few{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-columns:none}}
+@media (min-width:960px){.logos.few .logo{aspect-ratio:5/2}}
 .logo{aspect-ratio:3/2;background:var(--surface);border-radius:10px;display:grid;place-items:center;text-align:center;padding:1rem;min-width:0;min-height:0;overflow:hidden;text-decoration:none;color:inherit;border:1.5px dashed var(--line)}
 .logo.real{border-style:solid;border-color:var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem}
 .logo img{max-width:70%;max-height:50%;min-height:0;flex:0 1 auto;object-fit:contain;border-radius:4px}

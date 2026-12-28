@@ -527,6 +527,7 @@ function renderPartners(){
   }
   const c = $("logos"); if(!c) return; c.innerHTML="";
   const list = c.dataset.limit ? PARTNERS.slice(0, +c.dataset.limit) : PARTNERS;
+  c.classList.toggle("few", list.length<=3);
   list.forEach(p => c.append(p.slot
     ? el(`<div class="logo"><span>${esc(t("partners.slot"))}</span></div>`)
     : el(`<a class="logo real" href="${esc(p.url||"#")}">${p.logo?`<img src="${esc(p.logo)}" alt="${esc(p.name)}" loading="lazy">`:""}<div><strong>${esc(p.name)}</strong><br><span>${esc(L(p.role))}</span></div></a>`)));
