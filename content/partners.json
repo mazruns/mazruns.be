@@ -5,6 +5,13 @@
     "fa": ""
   },
   "lege_plekken": 5,
+  "hoofdsponsor": {
+    "naam": "Mount to Coast",
+    "url": "https://global.mounttocoast.com/",
+    "logo": "assets/img/upload/mount-to-coast-logo.svg",
+    "logo2": "assets/img/upload/project-transcend-logo.png",
+    "logo2_naam": "Project Transcend"
+  },
   "partners": [
     {
       "naam": "Hotel Anywhere",
